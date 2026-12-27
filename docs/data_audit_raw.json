@@ -1,0 +1,3305 @@
+[
+  {
+    "file": "sample_1.pdf",
+    "pages": 25,
+    "title": "FinBase Fixed Deposits & Wealth Products Master Guidelines",
+    "doc_code": "Document Code: FB-POL-FDW-2026-V3",
+    "effective_date": "Effective Date: October 1, 2026",
+    "authority": "Issuing Authority: FinBase Wealth Management & Treasury Committee",
+    "classification": "Classification: Official Customer Product Disclosure & Terms",
+    "total_chars": 81745,
+    "faq_chars": 58483,
+    "faq_char_pct": 71.5,
+    "toc_link_lines": 23,
+    "toc_pages": [
+      1
+    ],
+    "toc_sample": [
+      [
+        1,
+        "• [Section 1: Wealth Management Clause 1](#section-1)"
+      ],
+      [
+        1,
+        "• [Section 2: Wealth Management Clause 2](#section-2)"
+      ],
+      [
+        1,
+        "• [Section 3: Wealth Management Clause 3](#section-3)"
+      ]
+    ],
+    "non_ascii_top": [
+      [
+        "U+2022 ('•')",
+        551
+      ],
+      [
+        "U+2014 ('—')",
+        2
+      ]
+    ],
+    "u25a0_before_digit": 0,
+    "u25a0_not_before_digit": 0,
+    "u25a0_other_examples": [],
+    "u25a0_contexts": [],
+    "raw_rupee_u20b9_count": 0,
+    "replacement_char_ufffd": 0,
+    "malformed_currency": [],
+    "md_bold_count": 9,
+    "md_link_count": 23,
+    "md_hash_heading_count": 0,
+    "backtick_count": 0,
+    "emails": [],
+    "urls": [],
+    "repeating_first_lines": [
+      [
+        "• Instrument Category: Product code WLT-CAT-04.",
+        9
+      ],
+      [
+        "• Instrument Category: Product code WLT-CAT-02.",
+        8
+      ],
+      [
+        "FinBase Fixed Deposits & Wealth Products Master Guidelines",
+        1
+      ]
+    ],
+    "repeating_last_lines": [
+      [
+        "Quarterly Compounded",
+        1
+      ],
+      [
+        "Partner Bank",
+        1
+      ],
+      [
+        "• Guideline 9.7: Digital signature verification for high-net-worth portfolio mandates.",
+        1
+      ]
+    ],
+    "faq_start_page": 8,
+    "faq_line_samples": [
+      {
+        "page": 8,
+        "line": "Q001: What is the interest rate for senior citizens on a 1-year Fixed Deposit? (Wealth product query 1)"
+      },
+      {
+        "page": 8,
+        "line": "Q002: What penalty is charged if I break my Fixed Deposit before maturity? (Wealth product query 2)"
+      },
+      {
+        "page": 8,
+        "line": "Q003: How can I avoid TDS deduction on my fixed deposit interest earnings? (Wealth product query 3)"
+      },
+      {
+        "page": 9,
+        "line": "Q004: What is the minimum amount required to start a Mutual Fund SIP? (Wealth product query 4)"
+      },
+      {
+        "page": 9,
+        "line": "Q005: What is the minimum amount to buy digital gold on FinBase? (Wealth product query 5)"
+      }
+    ],
+    "faq_total_items": 100,
+    "faq_blocks_count": 100,
+    "faq_distinct_questions": 100,
+    "faq_distinct_blocks": 100,
+    "faq_question_counts": {
+      "What is the interest rate for senior citizens on a 1-year Fixed Deposit? (Wealth product query 1)": 1,
+      "What penalty is charged if I break my Fixed Deposit before maturity? (Wealth product query 2)": 1,
+      "How can I avoid TDS deduction on my fixed deposit interest earnings? (Wealth product query 3)": 1,
+      "What is the minimum amount required to start a Mutual Fund SIP? (Wealth product query 4)": 1,
+      "What is the minimum amount to buy digital gold on FinBase? (Wealth product query 5)": 1,
+      "Does FinBase offer cryptocurrency trading like Bitcoin or Ethereum? (Wealth product query 6)": 1,
+      "Can I apply for a loan against agricultural farmland? (Wealth product query 7)": 1,
+      "Does FinBase give intraday stock market tips or options trading advice? (Wealth product query 8)": 1,
+      "What is the maximum amount I can deposit in a single Fixed Deposit? (Wealth product query 9)": 1,
+      "Are deposits on FinBase insured? (Wealth product query 10)": 1,
+      "What is the interest rate for senior citizens on a 1-year Fixed Deposit? (Wealth product query 11)": 1,
+      "What penalty is charged if I break my Fixed Deposit before maturity? (Wealth product query 12)": 1,
+      "How can I avoid TDS deduction on my fixed deposit interest earnings? (Wealth product query 13)": 1,
+      "What is the minimum amount required to start a Mutual Fund SIP? (Wealth product query 14)": 1,
+      "What is the minimum amount to buy digital gold on FinBase? (Wealth product query 15)": 1,
+      "Does FinBase offer cryptocurrency trading like Bitcoin or Ethereum? (Wealth product query 16)": 1,
+      "Can I apply for a loan against agricultural farmland? (Wealth product query 17)": 1,
+      "Does FinBase give intraday stock market tips or options trading advice? (Wealth product query 18)": 1,
+      "What is the maximum amount I can deposit in a single Fixed Deposit? (Wealth product query 19)": 1,
+      "Are deposits on FinBase insured? (Wealth product query 20)": 1
+    },
+    "faq_top_boilerplate_bullets": [
+      [
+        "• Instrument Category: Product code <CODE>.",
+        100
+      ],
+      [
+        "• Risk-o-meter Rating: Calibrated under SEBI Risk Guidelines <CODE>.",
+        100
+      ],
+      [
+        "• Tax implication: Subject to Income Tax Act Section 194A / Capital Gains Rules.",
+        100
+      ],
+      [
+        "• Verification reference: Form 26AS integration and quarterly statement synchronization.",
+        100
+      ],
+      [
+        "• Verification check: Automated telemetry validation against transaction registry module <CODE>.",
+        1
+      ],
+      [
+        "• Risk parameter: Maximum permissible variance threshold set at <N.M>% for all standard audits.",
+        1
+      ],
+      [
+        "• Compliance sign-off: Mandatory bi-annual review by the Head of FinBase Regulatory Affairs.",
+        1
+      ],
+      [
+        "• Audit documentation: Retained in tamper-evident secure storage for a statutory period of 8 years.",
+        1
+      ],
+      [
+        "• Customer notification: Any change affecting service terms is published 30 calendar days in advance via official channels.",
+        1
+      ]
+    ],
+    "faq_section_refs": {
+      "Section 22": 30,
+      "Section 1": 20,
+      "Section 2": 10,
+      "Section 3": 10,
+      "Section 4": 10,
+      "Section 5": 10
+    },
+    "total_numbered_sections": 22,
+    "repeated_section_groups": [
+      {
+        "count": 15,
+        "sections": [
+          "Section 6: Wealth Portfolio Risk & Asset Management Standards 6",
+          "Section 7: Wealth Portfolio Risk & Asset Management Standards 7",
+          "Section 8: Wealth Portfolio Risk & Asset Management Standards 8",
+          "Section 9: Wealth Portfolio Risk & Asset Management Standards 9",
+          "Section 10: Wealth Portfolio Risk & Asset Management Standards 10",
+          "Section 11: Wealth Portfolio Risk & Asset Management Standards 11",
+          "Section 12: Wealth Portfolio Risk & Asset Management Standards 12",
+          "Section 13: Wealth Portfolio Risk & Asset Management Standards 13",
+          "Section 14: Wealth Portfolio Risk & Asset Management Standards 14",
+          "Section 15: Wealth Portfolio Risk & Asset Management Standards 15",
+          "Section 16: Wealth Portfolio Risk & Asset Management Standards 16",
+          "Section 17: Wealth Portfolio Risk & Asset Management Standards 17",
+          "Section 18: Wealth Portfolio Risk & Asset Management Standards 18",
+          "Section 19: Wealth Portfolio Risk & Asset Management Standards 19",
+          "Section 20: Wealth Portfolio Risk & Asset Management Standards 20"
+        ],
+        "sample_len": 1129
+      }
+    ],
+    "pymupdf_table_pages": 8,
+    "pymupdf_table_count": 17,
+    "plumber_table_pages": 8,
+    "plumber_table_count": 17,
+    "table_continuations": [
+      {
+        "from_page": 1,
+        "to_page": 2,
+        "from_cols": 4,
+        "to_cols": 5,
+        "from_header": [
+          "Tenure Bucket",
+          "Regular Customer Rate (p.a.)",
+          "Senior Citizen Rate (60+ yrs)",
+          "Compounding Frequency"
+        ],
+        "to_first_row": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ]
+      },
+      {
+        "from_page": 2,
+        "to_page": 3,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ],
+        "to_first_row": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ]
+      },
+      {
+        "from_page": 3,
+        "to_page": 4,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ],
+        "to_first_row": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ]
+      },
+      {
+        "from_page": 4,
+        "to_page": 5,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ],
+        "to_first_row": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ]
+      },
+      {
+        "from_page": 5,
+        "to_page": 6,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ],
+        "to_first_row": [
+          "Fixed Deposit (1-2 Yr)",
+          "n1,000",
+          "Instant Break",
+          "Nil (DICGC Insured)",
+          "Partner Bank"
+        ]
+      },
+      {
+        "from_page": 6,
+        "to_page": 7,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ],
+        "to_first_row": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ]
+      },
+      {
+        "from_page": 7,
+        "to_page": 8,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ],
+        "to_first_row": [
+          "Asset Class",
+          "Min Investment",
+          "Liquidity TAT",
+          "Risk Category",
+          "Custody Partner"
+        ]
+      }
+    ],
+    "pymupdf_tables_sample": {
+      "1": [
+        {
+          "rows": 6,
+          "cols": 4,
+          "header": [
+            "Tenure Bucket",
+            "Regular Customer Rate (p.a.)",
+            "Senior Citizen Rate (60+ yrs)",
+            "Compounding Frequency"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        },
+        {
+          "rows": 4,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "rows": 1,
+          "cols": 5,
+          "header": [
+            "Fixed Deposit (1-2 Yr)",
+            "I1,000",
+            "Instant Break",
+            "Nil (DICGC Insured)",
+            "Partner Bank"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Asset Class",
+            "Min Investment",
+            "Liquidity TAT",
+            "Risk Category",
+            "Custody Partner"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "sample_2.pdf",
+    "pages": 25,
+    "title": "FinBase Payments, UPI & Refund Settlement SOP",
+    "doc_code": "Document Code: FB-SOP-PAY-2026-V4",
+    "effective_date": "Effective Date: October 1, 2026",
+    "authority": "Issuing Authority: FinBase Payments & Settlement Compliance Division",
+    "classification": "Classification: Standard Operating Procedure & Customer Dispute Terms",
+    "total_chars": 80684,
+    "faq_chars": 53978,
+    "faq_char_pct": 66.9,
+    "toc_link_lines": 23,
+    "toc_pages": [
+      1
+    ],
+    "toc_sample": [
+      [
+        1,
+        "• [Section 1: Payment Protocol Clause 1](#section-1)"
+      ],
+      [
+        1,
+        "• [Section 2: Payment Protocol Clause 2](#section-2)"
+      ],
+      [
+        1,
+        "• [Section 3: Payment Protocol Clause 3](#section-3)"
+      ]
+    ],
+    "non_ascii_top": [
+      [
+        "U+2022 ('•')",
+        554
+      ]
+    ],
+    "u25a0_before_digit": 0,
+    "u25a0_not_before_digit": 0,
+    "u25a0_other_examples": [],
+    "u25a0_contexts": [],
+    "raw_rupee_u20b9_count": 0,
+    "replacement_char_ufffd": 0,
+    "malformed_currency": [],
+    "md_bold_count": 1,
+    "md_link_count": 23,
+    "md_hash_heading_count": 0,
+    "backtick_count": 0,
+    "emails": [],
+    "urls": [],
+    "repeating_first_lines": [
+      [
+        "• Verification reference: NPCI Universal Transaction Reference (UTR) 12-digit key.",
+        3
+      ],
+      [
+        "• Dispute turnaround time: 48 business hours.",
+        2
+      ],
+      [
+        "FinBase Payments, UPI & Refund Settlement SOP",
+        1
+      ]
+    ],
+    "repeating_last_lines": [
+      [
+        "• Verification reference: NPCI Universal Transaction Reference (UTR) 12-digit key.",
+        2
+      ],
+      [
+        "• Dispute turnaround time: 48 business hours.",
+        2
+      ],
+      [
+        "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+        1
+      ]
+    ],
+    "faq_start_page": 9,
+    "faq_line_samples": [
+      {
+        "page": 9,
+        "line": "Q001: My UPI transaction failed but money was deducted. When will I receive a refund? (Payment incident case"
+      },
+      {
+        "page": 9,
+        "line": "Q002: What compensation is payable if my failed transaction refund is delayed? (Payment incident case 2)"
+      },
+      {
+        "page": 9,
+        "line": "Q003: What is the UPI transfer limit during the first 24 hours of resetting my PIN? (Payment incident case 3)"
+      },
+      {
+        "page": 9,
+        "line": "Q004: What is the standard daily transaction limit for UPI payments? (Payment incident case 4)"
+      },
+      {
+        "page": 9,
+        "line": "Q005: How do I raise a dispute for an unauthorized debit on my account? (Payment incident case 5)"
+      }
+    ],
+    "faq_total_items": 100,
+    "faq_blocks_count": 100,
+    "faq_distinct_questions": 91,
+    "faq_distinct_blocks": 100,
+    "faq_question_counts": {
+      "My UPI transaction failed but money was deducted. When will I receive a refund? (Payment incident case": 10,
+      "What compensation is payable if my failed transaction refund is delayed? (Payment incident case 2)": 1,
+      "What is the UPI transfer limit during the first 24 hours of resetting my PIN? (Payment incident case 3)": 1,
+      "What is the standard daily transaction limit for UPI payments? (Payment incident case 4)": 1,
+      "How do I raise a dispute for an unauthorized debit on my account? (Payment incident case 5)": 1,
+      "When do I get provisional credit for a disputed merchant transaction? (Payment incident case 6)": 1,
+      "Can I cancel a completed UPI payment? (Payment incident case 7)": 1,
+      "Why did my UPI payment fail with response code U69? (Payment incident case 8)": 1,
+      "Does FinBase charge any fee for UPI transactions? (Payment incident case 9)": 1,
+      "What is the maximum limit for a single UPI payment? (Payment incident case 10)": 1,
+      "What compensation is payable if my failed transaction refund is delayed? (Payment incident case 12)": 1,
+      "What is the UPI transfer limit during the first 24 hours of resetting my PIN? (Payment incident case 13)": 1,
+      "What is the standard daily transaction limit for UPI payments? (Payment incident case 14)": 1,
+      "How do I raise a dispute for an unauthorized debit on my account? (Payment incident case 15)": 1,
+      "When do I get provisional credit for a disputed merchant transaction? (Payment incident case 16)": 1,
+      "Can I cancel a completed UPI payment? (Payment incident case 17)": 1,
+      "Why did my UPI payment fail with response code U69? (Payment incident case 18)": 1,
+      "Does FinBase charge any fee for UPI transactions? (Payment incident case 19)": 1,
+      "What is the maximum limit for a single UPI payment? (Payment incident case 20)": 1,
+      "What compensation is payable if my failed transaction refund is delayed? (Payment incident case 22)": 1
+    },
+    "faq_top_boilerplate_bullets": [
+      [
+        "• Reconciliation code: Auto-reconciled under batch job <CODE>.",
+        100
+      ],
+      [
+        "• Verification reference: NPCI Universal Transaction Reference (UTR) 12-digit key.",
+        100
+      ],
+      [
+        "• Dispute turnaround time: 48 business hours.",
+        100
+      ],
+      [
+        "• Switch Route: NPCI UPI <N.M> Central Clearing Switch node 2.",
+        20
+      ],
+      [
+        "• Switch Route: NPCI UPI <N.M> Central Clearing Switch node 3.",
+        20
+      ],
+      [
+        "• Switch Route: NPCI UPI <N.M> Central Clearing Switch node 4.",
+        20
+      ],
+      [
+        "• Switch Route: NPCI UPI <N.M> Central Clearing Switch node 5.",
+        20
+      ],
+      [
+        "• Switch Route: NPCI UPI <N.M> Central Clearing Switch node 1.",
+        20
+      ]
+    ],
+    "faq_section_refs": {
+      "Section 2": 20,
+      "Section 1": 20,
+      "Section 3": 20
+    },
+    "total_numbered_sections": 22,
+    "repeated_section_groups": [
+      {
+        "count": 17,
+        "sections": [
+          "Section 4: Payment Gateway Mechanics & Settlement Standards 4",
+          "Section 5: Payment Gateway Mechanics & Settlement Standards 5",
+          "Section 6: Payment Gateway Mechanics & Settlement Standards 6",
+          "Section 7: Payment Gateway Mechanics & Settlement Standards 7",
+          "Section 8: Payment Gateway Mechanics & Settlement Standards 8",
+          "Section 9: Payment Gateway Mechanics & Settlement Standards 9",
+          "Section 10: Payment Gateway Mechanics & Settlement Standards 10",
+          "Section 11: Payment Gateway Mechanics & Settlement Standards 11",
+          "Section 12: Payment Gateway Mechanics & Settlement Standards 12",
+          "Section 13: Payment Gateway Mechanics & Settlement Standards 13",
+          "Section 14: Payment Gateway Mechanics & Settlement Standards 14",
+          "Section 15: Payment Gateway Mechanics & Settlement Standards 15",
+          "Section 16: Payment Gateway Mechanics & Settlement Standards 16",
+          "Section 17: Payment Gateway Mechanics & Settlement Standards 17",
+          "Section 18: Payment Gateway Mechanics & Settlement Standards 18",
+          "Section 19: Payment Gateway Mechanics & Settlement Standards 19",
+          "Section 20: Payment Gateway Mechanics & Settlement Standards 20"
+        ],
+        "sample_len": 1257
+      }
+    ],
+    "pymupdf_table_pages": 7,
+    "pymupdf_table_count": 20,
+    "plumber_table_pages": 7,
+    "plumber_table_count": 20,
+    "table_continuations": [
+      {
+        "from_page": 2,
+        "to_page": 3,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ],
+        "to_first_row": [
+          "PAY-ERR-504",
+          "U88",
+          "Mandate Insufficient Balance",
+          "Mandate debit bounced",
+          "Levies standard bounce fee"
+        ]
+      },
+      {
+        "from_page": 3,
+        "to_page": 4,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ],
+        "to_first_row": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ]
+      },
+      {
+        "from_page": 4,
+        "to_page": 5,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ],
+        "to_first_row": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ]
+      },
+      {
+        "from_page": 5,
+        "to_page": 6,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ],
+        "to_first_row": [
+          "PAY-ERR-1302",
+          "U30",
+          "Beneficiary Bank Offline",
+          "Beneficiary bank unreachable",
+          "Retry in 15 mins"
+        ]
+      },
+      {
+        "from_page": 6,
+        "to_page": 7,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ],
+        "to_first_row": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ]
+      },
+      {
+        "from_page": 7,
+        "to_page": 8,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ],
+        "to_first_row": [
+          "Protocol ID",
+          "Response Code",
+          "System Meaning",
+          "Customer Message",
+          "Action"
+        ]
+      }
+    ],
+    "pymupdf_tables_sample": {
+      "2": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 4,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "rows": 1,
+          "cols": 5,
+          "header": [
+            "PAY-ERR-504",
+            "U88",
+            "Mandate Insufficient Balance",
+            "Mandate debit bounced",
+            "Levies standard bounce fee"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 2,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "rows": 3,
+          "cols": 5,
+          "header": [
+            "PAY-ERR-1302",
+            "U30",
+            "Beneficiary Bank Offline",
+            "Beneficiary bank unreachable",
+            "Retry in 15 mins"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Protocol ID",
+            "Response Code",
+            "System Meaning",
+            "Customer Message",
+            "Action"
+          ]
+        },
+        {
+          "rows": 7,
+          "cols": 4,
+          "header": [
+            "Transaction Scenario",
+            "Regulatory SLA",
+            "FinBase Standard SLA",
+            "Customer Compensation if Delayed"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "sample_3.pdf",
+    "pages": 26,
+    "title": "FinBase Credit Cards Comprehensive Handbook & Cardholder",
+    "doc_code": "Document Code: FB-POL-CC-2026-V5",
+    "effective_date": "Effective Date: October 1, 2026",
+    "authority": "Issuing Authority: FinBase Cards & Payments Governance Board",
+    "classification": "Classification: Official Customer Product Terms & Cardholder Disclosure",
+    "total_chars": 93987,
+    "faq_chars": 65319,
+    "faq_char_pct": 69.5,
+    "toc_link_lines": 23,
+    "toc_pages": [
+      1
+    ],
+    "toc_sample": [
+      [
+        1,
+        "• [Section 1: Card Operations Clause 1](#section-1)"
+      ],
+      [
+        1,
+        "• [Section 2: Card Operations Clause 2](#section-2)"
+      ],
+      [
+        1,
+        "• [Section 3: Card Operations Clause 3](#section-3)"
+      ]
+    ],
+    "non_ascii_top": [
+      [
+        "U+2022 ('•')",
+        565
+      ]
+    ],
+    "u25a0_before_digit": 0,
+    "u25a0_not_before_digit": 0,
+    "u25a0_other_examples": [],
+    "u25a0_contexts": [],
+    "raw_rupee_u20b9_count": 0,
+    "replacement_char_ufffd": 0,
+    "malformed_currency": [],
+    "md_bold_count": 0,
+    "md_link_count": 23,
+    "md_hash_heading_count": 0,
+    "backtick_count": 0,
+    "emails": [],
+    "urls": [],
+    "repeating_first_lines": [
+      [
+        "• Tier Scope: Applicable to Neo, Luxe, and Metal cardholders under standard agreement.",
+        4
+      ],
+      [
+        "• Customer notification: Communicated via monthly e-statement and instant transaction SMS alert.",
+        3
+      ],
+      [
+        "• Dispute window: Cardholders may report billing discrepancies within 30 days of statement generation.",
+        2
+      ]
+    ],
+    "repeating_last_lines": [
+      [
+        "• Tier Scope: Applicable to Neo, Luxe, and Metal cardholders under standard agreement.",
+        3
+      ],
+      [
+        "• Dispute window: Cardholders may report billing discrepancies within 30 days of statement generation.",
+        3
+      ],
+      [
+        "• Customer notification: Communicated via monthly e-statement and instant transaction SMS alert.",
+        2
+      ]
+    ],
+    "faq_start_page": 9,
+    "faq_line_samples": [
+      {
+        "page": 9,
+        "line": "Q001: What is the foreign currency markup on the FinBase Luxe card? (Card operational case 1)"
+      },
+      {
+        "page": 10,
+        "line": "Q002: What is the annual fee for the FinBase Luxe card and how can I get it waived? (Card operational case 2)"
+      },
+      {
+        "page": 10,
+        "line": "Q003: Does the FinBase Neo card have any annual or joining fees? (Card operational case 3)"
+      },
+      {
+        "page": 10,
+        "line": "Q004: How many complimentary airport lounge visits come with the FinBase Luxe card? (Card operational"
+      },
+      {
+        "page": 10,
+        "line": "Q005: What is the interest rate charged on unpaid credit card bills? (Card operational case 5)"
+      }
+    ],
+    "faq_total_items": 100,
+    "faq_blocks_count": 100,
+    "faq_distinct_questions": 91,
+    "faq_distinct_blocks": 100,
+    "faq_question_counts": {
+      "How many complimentary airport lounge visits come with the FinBase Luxe card? (Card operational": 10,
+      "What is the foreign currency markup on the FinBase Luxe card? (Card operational case 1)": 1,
+      "What is the annual fee for the FinBase Luxe card and how can I get it waived? (Card operational case 2)": 1,
+      "Does the FinBase Neo card have any annual or joining fees? (Card operational case 3)": 1,
+      "What is the interest rate charged on unpaid credit card bills? (Card operational case 5)": 1,
+      "What is the foreign currency markup fee on the FinBase Metal card? (Card operational case 6)": 1,
+      "Can I freeze my credit card temporarily if I lose it? (Card operational case 7)": 1,
+      "How is the Minimum Amount Due (MAD) calculated? (Card operational case 8)": 1,
+      "What is the cash withdrawal fee from ATMs using a FinBase credit card? (Card operational case 9)": 1,
+      "When is credit limit enhancement reviewed? (Card operational case 10)": 1,
+      "What is the foreign currency markup on the FinBase Luxe card? (Card operational case 11)": 1,
+      "What is the annual fee for the FinBase Luxe card and how can I get it waived? (Card operational case 12)": 1,
+      "Does the FinBase Neo card have any annual or joining fees? (Card operational case 13)": 1,
+      "What is the interest rate charged on unpaid credit card bills? (Card operational case 15)": 1,
+      "What is the foreign currency markup fee on the FinBase Metal card? (Card operational case 16)": 1,
+      "Can I freeze my credit card temporarily if I lose it? (Card operational case 17)": 1,
+      "How is the Minimum Amount Due (MAD) calculated? (Card operational case 18)": 1,
+      "What is the cash withdrawal fee from ATMs using a FinBase credit card? (Card operational case 19)": 1,
+      "When is credit limit enhancement reviewed? (Card operational case 20)": 1,
+      "What is the foreign currency markup on the FinBase Luxe card? (Card operational case 21)": 1
+    },
+    "faq_top_boilerplate_bullets": [
+      [
+        "• Tier Scope: Applicable to Neo, Luxe, and Metal cardholders under standard agreement.",
+        100
+      ],
+      [
+        "• Billing Engine Code: Verified under automated billing script <CODE>.",
+        100
+      ],
+      [
+        "• Customer notification: Communicated via monthly e-statement and instant transaction SMS alert.",
+        100
+      ],
+      [
+        "• Dispute window: Cardholders may report billing discrepancies within 30 days of statement generation.",
+        100
+      ]
+    ],
+    "faq_section_refs": {
+      "Section 1.2": 30,
+      "Section 1.1": 10,
+      "Section 3.3": 10,
+      "Section 1.3": 10,
+      "Section 3.2": 10,
+      "Section 21": 10,
+      "Section 2": 10
+    },
+    "total_numbered_sections": 22,
+    "repeated_section_groups": [
+      {
+        "count": 17,
+        "sections": [
+          "Section 4: Credit Card Processing Rules & Security Standards 4",
+          "Section 5: Credit Card Processing Rules & Security Standards 5",
+          "Section 6: Credit Card Processing Rules & Security Standards 6",
+          "Section 7: Credit Card Processing Rules & Security Standards 7",
+          "Section 8: Credit Card Processing Rules & Security Standards 8",
+          "Section 9: Credit Card Processing Rules & Security Standards 9",
+          "Section 10: Credit Card Processing Rules & Security Standards 10",
+          "Section 11: Credit Card Processing Rules & Security Standards 11",
+          "Section 12: Credit Card Processing Rules & Security Standards 12",
+          "Section 13: Credit Card Processing Rules & Security Standards 13",
+          "Section 14: Credit Card Processing Rules & Security Standards 14",
+          "Section 15: Credit Card Processing Rules & Security Standards 15",
+          "Section 16: Credit Card Processing Rules & Security Standards 16",
+          "Section 17: Credit Card Processing Rules & Security Standards 17",
+          "Section 18: Credit Card Processing Rules & Security Standards 18",
+          "Section 19: Credit Card Processing Rules & Security Standards 19",
+          "Section 20: Credit Card Processing Rules & Security Standards 20"
+        ],
+        "sample_len": 1255
+      }
+    ],
+    "pymupdf_table_pages": 7,
+    "pymupdf_table_count": 20,
+    "plumber_table_pages": 7,
+    "plumber_table_count": 20,
+    "table_continuations": [
+      {
+        "from_page": 3,
+        "to_page": 4,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ],
+        "to_first_row": [
+          "CC-SEC-603",
+          "Cross Border",
+          "International online attempt",
+          "Active toggle",
+          "Auto-decline if disabled"
+        ]
+      },
+      {
+        "from_page": 4,
+        "to_page": 5,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ],
+        "to_first_row": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ]
+      },
+      {
+        "from_page": 5,
+        "to_page": 6,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ],
+        "to_first_row": [
+          "CC-SEC-1104",
+          "ATM Cash",
+          "Daily cash withdrawal cap",
+          "n25,000",
+          "PIN block after 3 invalid\nattempts"
+        ]
+      },
+      {
+        "from_page": 6,
+        "to_page": 7,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ],
+        "to_first_row": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ]
+      },
+      {
+        "from_page": 7,
+        "to_page": 8,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ],
+        "to_first_row": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ]
+      },
+      {
+        "from_page": 8,
+        "to_page": 9,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ],
+        "to_first_row": [
+          "Rule ID",
+          "Category",
+          "Parameter Check",
+          "Standard Limit",
+          "Risk Action"
+        ]
+      }
+    ],
+    "pymupdf_tables_sample": {
+      "3": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 3,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "rows": 2,
+          "cols": 5,
+          "header": [
+            "CC-SEC-603",
+            "Cross Border",
+            "International online attempt",
+            "Active toggle",
+            "Auto-decline if disabled"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 4,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "rows": 1,
+          "cols": 5,
+          "header": [
+            "CC-SEC-1104",
+            "ATM Cash",
+            "Daily cash withdrawal cap",
+            "I25,000",
+            "PIN block after 3 invalid\nattempts"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Rule ID",
+            "Category",
+            "Parameter Check",
+            "Standard Limit",
+            "Risk Action"
+          ]
+        },
+        {
+          "rows": 11,
+          "cols": 4,
+          "header": [
+            "Fee Item",
+            "FinBase Neo",
+            "FinBase Luxe",
+            "FinBase Metal"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "sample_4.pdf",
+    "pages": 25,
+    "title": "FinBase Digital Savings Accounts & Banking Operations Manual",
+    "doc_code": "Document Code: FB-POL-SAV-2026-V3",
+    "effective_date": "Effective Date: October 1, 2026",
+    "authority": "Issuing Authority: FinBase Retail Banking & Compliance Committee",
+    "classification": "Classification: Official Customer Policy & Operating Manual",
+    "total_chars": 81272,
+    "faq_chars": 56728,
+    "faq_char_pct": 69.8,
+    "toc_link_lines": 23,
+    "toc_pages": [
+      1
+    ],
+    "toc_sample": [
+      [
+        1,
+        "• [Section 1: Banking Operations Clause 1](#section-1)"
+      ],
+      [
+        1,
+        "• [Section 2: Banking Operations Clause 2](#section-2)"
+      ],
+      [
+        1,
+        "• [Section 3: Banking Operations Clause 3](#section-3)"
+      ]
+    ],
+    "non_ascii_top": [
+      [
+        "U+2022 ('•')",
+        553
+      ]
+    ],
+    "u25a0_before_digit": 0,
+    "u25a0_not_before_digit": 0,
+    "u25a0_other_examples": [],
+    "u25a0_contexts": [],
+    "raw_rupee_u20b9_count": 0,
+    "replacement_char_ufffd": 0,
+    "malformed_currency": [
+      {
+        "value": "5,00,0",
+        "context": "x Fee SAV-OPS-403 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-404 Cash Depo"
+      },
+      {
+        "value": "5,00,0",
+        "context": "x Fee SAV-OPS-503 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-504 Cash Depo"
+      },
+      {
+        "value": "5,00,0",
+        "context": "x Fee SAV-OPS-603 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-604 Cash Depo"
+      },
+      {
+        "value": "5,00,0",
+        "context": "x Fee SAV-OPS-703 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-704 Cash Depo"
+      },
+      {
+        "value": "5,00,0",
+        "context": "x Fee SAV-OPS-803 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-804 Cash Depo"
+      },
+      {
+        "value": "5,00,0",
+        "context": "x Fee SAV-OPS-903 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-904 Cash Depo"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1003 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1004 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1103 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1104 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1203 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1204 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1303 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1304 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1403 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1404 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1503 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1504 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1603 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1604 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1703 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1704 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1803 Contactless Tap I5,00,0 I25,000 Free  SAV-OPS-1804 Cash De"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-1903 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-1904 Cash Dep"
+      },
+      {
+        "value": "5,00,0",
+        "context": " Fee SAV-OPS-2003 Contactless Tap I5,00,0 I25,000 Free SAV-OPS-2004 Cash Dep"
+      }
+    ],
+    "md_bold_count": 0,
+    "md_link_count": 23,
+    "md_hash_heading_count": 0,
+    "backtick_count": 0,
+    "emails": [],
+    "urls": [],
+    "repeating_first_lines": [
+      [
+        "• Support resolution SLA: Immediate resolution via automated banking chatbot.",
+        14
+      ],
+      [
+        "FinBase Digital Savings Accounts & Banking Operations Manual",
+        1
+      ],
+      [
+        "Daily Balance Slab",
+        1
+      ]
+    ],
+    "repeating_last_lines": [
+      [
+        "• Statement proof: Visible in quarterly account statements and downloadable TDS certificates.",
+        14
+      ],
+      [
+        "• Support resolution SLA: Immediate resolution via automated banking chatbot.",
+        3
+      ],
+      [
+        "December 31:",
+        1
+      ]
+    ],
+    "faq_start_page": 9,
+    "faq_line_samples": [
+      {
+        "page": 9,
+        "line": "Q001: What is the minimum balance required for a FinBase Digital Savings Account? (Operational inquiry 1)"
+      },
+      {
+        "page": 9,
+        "line": "Q002: What interest rate do I get if my account balance is I5,00,000? (Operational inquiry 2)"
+      },
+      {
+        "page": 9,
+        "line": "Q003: What is the maximum interest rate offered on savings accounts? (Operational inquiry 3)"
+      },
+      {
+        "page": 9,
+        "line": "Q004: How many free ATM withdrawals are available each month? (Operational inquiry 4)"
+      },
+      {
+        "page": 9,
+        "line": "Q005: Are IMPS or NEFT fund transfers chargeable? (Operational inquiry 5)"
+      }
+    ],
+    "faq_total_items": 100,
+    "faq_blocks_count": 100,
+    "faq_distinct_questions": 100,
+    "faq_distinct_blocks": 100,
+    "faq_question_counts": {
+      "What is the minimum balance required for a FinBase Digital Savings Account? (Operational inquiry 1)": 1,
+      "What interest rate do I get if my account balance is I5,00,000? (Operational inquiry 2)": 1,
+      "What is the maximum interest rate offered on savings accounts? (Operational inquiry 3)": 1,
+      "How many free ATM withdrawals are available each month? (Operational inquiry 4)": 1,
+      "Are IMPS or NEFT fund transfers chargeable? (Operational inquiry 5)": 1,
+      "What is the daily transaction limit for UPI payments? (Operational inquiry 6)": 1,
+      "When is savings account interest credited? (Operational inquiry 7)": 1,
+      "What is the cost of the virtual debit card? (Operational inquiry 8)": 1,
+      "Can I request a physical debit card? (Operational inquiry 9)": 1,
+      "Is there any fee for closing my savings account? (Operational inquiry 10)": 1,
+      "What is the minimum balance required for a FinBase Digital Savings Account? (Operational inquiry 11)": 1,
+      "What interest rate do I get if my account balance is I5,00,000? (Operational inquiry 12)": 1,
+      "What is the maximum interest rate offered on savings accounts? (Operational inquiry 13)": 1,
+      "How many free ATM withdrawals are available each month? (Operational inquiry 14)": 1,
+      "Are IMPS or NEFT fund transfers chargeable? (Operational inquiry 15)": 1,
+      "What is the daily transaction limit for UPI payments? (Operational inquiry 16)": 1,
+      "When is savings account interest credited? (Operational inquiry 17)": 1,
+      "What is the cost of the virtual debit card? (Operational inquiry 18)": 1,
+      "Can I request a physical debit card? (Operational inquiry 19)": 1,
+      "Is there any fee for closing my savings account? (Operational inquiry 20)": 1
+    },
+    "faq_top_boilerplate_bullets": [
+      [
+        "• Account Classification: Retail savings tier <CODE>.",
+        100
+      ],
+      [
+        "• Verification engine: Real-time ledger audit module <CODE>.",
+        100
+      ],
+      [
+        "• Statement proof: Visible in quarterly account statements and downloadable TDS certificates.",
+        100
+      ],
+      [
+        "• Support resolution SLA: Immediate resolution via automated banking chatbot.",
+        100
+      ]
+    ],
+    "faq_section_refs": {
+      "Section 2": 30,
+      "Section 3": 30,
+      "Section 1": 10
+    },
+    "total_numbered_sections": 22,
+    "repeated_section_groups": [
+      {
+        "count": 17,
+        "sections": [
+          "Section 4: Savings Account Telemetry & Operational Standards 4",
+          "Section 5: Savings Account Telemetry & Operational Standards 5",
+          "Section 6: Savings Account Telemetry & Operational Standards 6",
+          "Section 7: Savings Account Telemetry & Operational Standards 7",
+          "Section 8: Savings Account Telemetry & Operational Standards 8",
+          "Section 9: Savings Account Telemetry & Operational Standards 9",
+          "Section 10: Savings Account Telemetry & Operational Standards 10",
+          "Section 11: Savings Account Telemetry & Operational Standards 11",
+          "Section 12: Savings Account Telemetry & Operational Standards 12",
+          "Section 13: Savings Account Telemetry & Operational Standards 13",
+          "Section 14: Savings Account Telemetry & Operational Standards 14",
+          "Section 15: Savings Account Telemetry & Operational Standards 15",
+          "Section 16: Savings Account Telemetry & Operational Standards 16",
+          "Section 17: Savings Account Telemetry & Operational Standards 17",
+          "Section 18: Savings Account Telemetry & Operational Standards 18",
+          "Section 19: Savings Account Telemetry & Operational Standards 19",
+          "Section 20: Savings Account Telemetry & Operational Standards 20"
+        ],
+        "sample_len": 1119
+      }
+    ],
+    "pymupdf_table_pages": 8,
+    "pymupdf_table_count": 22,
+    "plumber_table_pages": 8,
+    "plumber_table_count": 22,
+    "table_continuations": [
+      {
+        "from_page": 2,
+        "to_page": 3,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ],
+        "to_first_row": [
+          "SAV-OPS-501",
+          "POS E-commerce",
+          "n2,00,000",
+          "No Cap",
+          "Free"
+        ]
+      },
+      {
+        "from_page": 3,
+        "to_page": 4,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ],
+        "to_first_row": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ]
+      },
+      {
+        "from_page": 4,
+        "to_page": 5,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ],
+        "to_first_row": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ]
+      },
+      {
+        "from_page": 5,
+        "to_page": 6,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ],
+        "to_first_row": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ]
+      },
+      {
+        "from_page": 6,
+        "to_page": 7,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ],
+        "to_first_row": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ]
+      },
+      {
+        "from_page": 7,
+        "to_page": 8,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Standard Code",
+          "Service Type",
+          "Daily Limit",
+          "Monthly Cap",
+          "Fee Beyond Limit"
+        ],
+        "to_first_row": [
+          "SAV-OPS-1804",
+          "Cash Deposit Partner",
+          "n50,000",
+          "n2,00,000",
+          "n50 per transaction"
+        ]
+      },
+      {
+        "from_page": 8,
+        "to_page": 9,
+        "from_cols": 3,
+        "to_cols": 3,
+        "from_header": [
+          "Banking Service",
+          "Standard Charge",
+          "Notes"
+        ],
+        "to_first_row": [
+          "UPI & IMPS Outward Transfers",
+          "n0 (Free)",
+          "No platform fee"
+        ]
+      }
+    ],
+    "pymupdf_tables_sample": {
+      "2": [
+        {
+          "rows": 4,
+          "cols": 3,
+          "header": [
+            "Daily Balance Slab",
+            "Annual Interest Rate (p.a.)",
+            "Calculation Basis"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 1,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "rows": 4,
+          "cols": 5,
+          "header": [
+            "SAV-OPS-501",
+            "POS E-commerce",
+            "I2,00,000",
+            "No Cap",
+            "Free"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 4,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "rows": 1,
+          "cols": 5,
+          "header": [
+            "SAV-OPS-1804",
+            "Cash Deposit Partner",
+            "I50,000",
+            "I2,00,000",
+            "I50 per transaction"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Standard Code",
+            "Service Type",
+            "Daily Limit",
+            "Monthly Cap",
+            "Fee Beyond Limit"
+          ]
+        },
+        {
+          "rows": 8,
+          "cols": 3,
+          "header": [
+            "Banking Service",
+            "Standard Charge",
+            "Notes"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "rows": 4,
+          "cols": 3,
+          "header": [
+            "UPI & IMPS Outward Transfers",
+            "I0 (Free)",
+            "No platform fee"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "sample_5.pdf",
+    "pages": 26,
+    "title": "FinBase Personal Loans Master Policy & Operational Manual",
+    "doc_code": "Document Code: FB-POL-PL-2026-V4",
+    "effective_date": "Effective Date: October 1, 2026",
+    "authority": "Issuing Authority: FinBase Credit & Underwriting Risk Committee",
+    "classification": "Classification: Official Customer Policy & Knowledge Base",
+    "total_chars": 85459,
+    "faq_chars": 58289,
+    "faq_char_pct": 68.2,
+    "toc_link_lines": 23,
+    "toc_pages": [
+      1
+    ],
+    "toc_sample": [
+      [
+        1,
+        "• [Section 1: Policy Clause 1](#section-1)"
+      ],
+      [
+        1,
+        "• [Section 2: Policy Clause 2](#section-2)"
+      ],
+      [
+        1,
+        "• [Section 3: Policy Clause 3](#section-3)"
+      ]
+    ],
+    "non_ascii_top": [
+      [
+        "U+2022 ('•')",
+        556
+      ]
+    ],
+    "u25a0_before_digit": 0,
+    "u25a0_not_before_digit": 0,
+    "u25a0_other_examples": [],
+    "u25a0_contexts": [],
+    "raw_rupee_u20b9_count": 0,
+    "replacement_char_ufffd": 0,
+    "malformed_currency": [
+      {
+        "value": "1,00,0",
+        "context": " Loan Cancellation / Reversal Fee I1,00,0 + Interest accrued during cooling "
+      }
+    ],
+    "md_bold_count": 0,
+    "md_link_count": 23,
+    "md_hash_heading_count": 0,
+    "backtick_count": 6,
+    "emails": [
+      "grievance.loans@finbase.com",
+      "support@finbase.com"
+    ],
+    "urls": [],
+    "repeating_first_lines": [
+      [
+        "• Escalation SLA: 24 business hours for credit review.",
+        3
+      ],
+      [
+        "The underwriting engine evaluates bank statement telemetry using 90-day cash flow patterns, recurring salary tags, and payroll direct",
+        2
+      ],
+      [
+        "Metric Code",
+        2
+      ]
+    ],
+    "repeating_last_lines": [
+      [
+        "• Escalation SLA: 24 business hours for credit review.",
+        15
+      ],
+      [
+        "• Exception criteria: Any deviation requires approval from Risk Level 3 Underwriting Manager.",
+        3
+      ],
+      [
+        "2.1 Age and Nationality",
+        1
+      ]
+    ],
+    "faq_start_page": 9,
+    "faq_line_samples": [
+      {
+        "page": 9,
+        "line": "Q001: What is the foreclosure charge if I close my personal loan in 18 months? (Operational case 1)"
+      },
+      {
+        "page": 9,
+        "line": "Q002: What is the foreclosure charge if I close my personal loan after 26 months? (Operational case 2)"
+      },
+      {
+        "page": 10,
+        "line": "Q003: Can I close my personal loan within 3 months of getting it? (Operational case 3)"
+      },
+      {
+        "page": 10,
+        "line": "Q004: How much part-prepayment can I make without paying any fee? (Operational case 4)"
+      },
+      {
+        "page": 10,
+        "line": "Q005: What happens if my monthly EMI bounces due to insufficient funds? (Operational case 5)"
+      }
+    ],
+    "faq_total_items": 100,
+    "faq_blocks_count": 100,
+    "faq_distinct_questions": 100,
+    "faq_distinct_blocks": 100,
+    "faq_question_counts": {
+      "What is the foreclosure charge if I close my personal loan in 18 months? (Operational case 1)": 1,
+      "What is the foreclosure charge if I close my personal loan after 26 months? (Operational case 2)": 1,
+      "Can I close my personal loan within 3 months of getting it? (Operational case 3)": 1,
+      "How much part-prepayment can I make without paying any fee? (Operational case 4)": 1,
+      "What happens if my monthly EMI bounces due to insufficient funds? (Operational case 5)": 1,
+      "What is the minimum monthly income to qualify for a salaried personal loan? (Operational case 6)": 1,
+      "What is the minimum credit score required by FinBase for personal loans? (Operational case 7)": 1,
+      "What is the maximum personal loan amount available at FinBase? (Operational case 8)": 1,
+      "What are the available loan repayment tenures? (Operational case 9)": 1,
+      "What processing fee is charged on loan approval? (Operational case 10)": 1,
+      "What is the foreclosure charge if I close my personal loan in 18 months? (Operational case 11)": 1,
+      "What is the foreclosure charge if I close my personal loan after 26 months? (Operational case 12)": 1,
+      "Can I close my personal loan within 3 months of getting it? (Operational case 13)": 1,
+      "How much part-prepayment can I make without paying any fee? (Operational case 14)": 1,
+      "What happens if my monthly EMI bounces due to insufficient funds? (Operational case 15)": 1,
+      "What is the minimum monthly income to qualify for a salaried personal loan? (Operational case 16)": 1,
+      "What is the minimum credit score required by FinBase for personal loans? (Operational case 17)": 1,
+      "What is the maximum personal loan amount available at FinBase? (Operational case 18)": 1,
+      "What are the available loan repayment tenures? (Operational case 19)": 1,
+      "What processing fee is charged on loan approval? (Operational case 20)": 1
+    },
+    "faq_top_boilerplate_bullets": [
+      [
+        "• Applicability: All retail borrowers under loan tier code <CODE>.",
+        100
+      ],
+      [
+        "• Verification note: Checked automatically via core lending system rule <CODE>.",
+        100
+      ],
+      [
+        "• Escalation SLA: 24 business hours for credit review.",
+        100
+      ],
+      [
+        "• Exception criteria: Any deviation requires approval from Risk Level 2 Underwriting Manager.",
+        34
+      ],
+      [
+        "• Exception criteria: Any deviation requires approval from Risk Level 3 Underwriting Manager.",
+        33
+      ],
+      [
+        "• Exception criteria: Any deviation requires approval from Risk Level 1 Underwriting Manager.",
+        33
+      ]
+    ],
+    "faq_section_refs": {
+      "Section 4.2": 40,
+      "Section 3": 20,
+      "Section 4.1": 10,
+      "Section 5.2": 10,
+      "Section 2.2": 10,
+      "Section 2.3": 10
+    },
+    "total_numbered_sections": 26,
+    "repeated_section_groups": [
+      {
+        "count": 14,
+        "sections": [
+          "Section 7: Operational Procedures, Underwriting Rules & Standards 7",
+          "Section 8: Operational Procedures, Underwriting Rules & Standards 8",
+          "Section 9: Operational Procedures, Underwriting Rules & Standards 9",
+          "Section 10: Operational Procedures, Underwriting Rules & Standards 10",
+          "Section 11: Operational Procedures, Underwriting Rules & Standards 11",
+          "Section 12: Operational Procedures, Underwriting Rules & Standards 12",
+          "Section 13: Operational Procedures, Underwriting Rules & Standards 13",
+          "Section 14: Operational Procedures, Underwriting Rules & Standards 14",
+          "Section 15: Operational Procedures, Underwriting Rules & Standards 15",
+          "Section 16: Operational Procedures, Underwriting Rules & Standards 16",
+          "Section 17: Operational Procedures, Underwriting Rules & Standards 17",
+          "Section 18: Operational Procedures, Underwriting Rules & Standards 18",
+          "Section 19: Operational Procedures, Underwriting Rules & Standards 19",
+          "Section 20: Operational Procedures, Underwriting Rules & Standards 20"
+        ],
+        "sample_len": 1238
+      },
+      {
+        "count": 2,
+        "sections": [
+          "Section 6: Prepayment, Part-Payment, and Foreclosure Guidelines",
+          "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)"
+        ],
+        "sample_len": 0
+      }
+    ],
+    "pymupdf_table_pages": 8,
+    "pymupdf_table_count": 16,
+    "plumber_table_pages": 8,
+    "plumber_table_count": 16,
+    "table_continuations": [
+      {
+        "from_page": 2,
+        "to_page": 3,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Loan Slab Code",
+          "Minimum Amount",
+          "Maximum Amount",
+          "Permitted Tenures (Months)",
+          "Target Segment"
+        ],
+        "to_first_row": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ]
+      },
+      {
+        "from_page": 3,
+        "to_page": 4,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ],
+        "to_first_row": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ]
+      },
+      {
+        "from_page": 4,
+        "to_page": 5,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ],
+        "to_first_row": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ]
+      },
+      {
+        "from_page": 5,
+        "to_page": 6,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ],
+        "to_first_row": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ]
+      },
+      {
+        "from_page": 6,
+        "to_page": 7,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ],
+        "to_first_row": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ]
+      },
+      {
+        "from_page": 7,
+        "to_page": 8,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ],
+        "to_first_row": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ]
+      },
+      {
+        "from_page": 8,
+        "to_page": 9,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ],
+        "to_first_row": [
+          "Metric Code",
+          "Parameter Name",
+          "Tolerance Level",
+          "Escalation Trigger",
+          "Remediation Time"
+        ]
+      }
+    ],
+    "pymupdf_tables_sample": {
+      "2": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Loan Slab Code",
+            "Minimum Amount",
+            "Maximum Amount",
+            "Permitted Tenures (Months)",
+            "Target Segment"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Metric Code",
+            "Parameter Name",
+            "Tolerance Level",
+            "Escalation Trigger",
+            "Remediation Time"
+          ]
+        },
+        {
+          "rows": 11,
+          "cols": 4,
+          "header": [
+            "Fee Category",
+            "Standard Charge",
+            "Tax Applicability",
+            "Waiver Condition"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "sample_6.pdf",
+    "pages": 25,
+    "title": "FinBase KYC Verification, Compliance & Security Master Document",
+    "doc_code": "Document Code: FB-POL-KYC-SEC-2026-V5",
+    "effective_date": "Effective Date: October 1, 2026",
+    "authority": "Issuing Authority: FinBase Chief Information Security Officer (CISO) & Legal Compliance",
+    "classification": "Classification: Master Regulatory Policy & Security Standards",
+    "total_chars": 82737,
+    "faq_chars": 59431,
+    "faq_char_pct": 71.8,
+    "toc_link_lines": 23,
+    "toc_pages": [
+      1
+    ],
+    "toc_sample": [
+      [
+        1,
+        "• [Section 1: Compliance Clause 1](#section-1)"
+      ],
+      [
+        1,
+        "• [Section 2: Compliance Clause 2](#section-2)"
+      ],
+      [
+        1,
+        "• [Section 3: Compliance Clause 3](#section-3)"
+      ]
+    ],
+    "non_ascii_top": [
+      [
+        "U+2022 ('•')",
+        561
+      ]
+    ],
+    "u25a0_before_digit": 0,
+    "u25a0_not_before_digit": 0,
+    "u25a0_other_examples": [],
+    "u25a0_contexts": [],
+    "raw_rupee_u20b9_count": 0,
+    "replacement_char_ufffd": 0,
+    "malformed_currency": [],
+    "md_bold_count": 4,
+    "md_link_count": 23,
+    "md_hash_heading_count": 0,
+    "backtick_count": 2,
+    "emails": [
+      "fraud-alert@finbase.com",
+      "fraud-alert@finbase.com."
+    ],
+    "urls": [],
+    "repeating_first_lines": [
+      [
+        "FinBase KYC Verification, Compliance & Security Master Document",
+        1
+      ],
+      [
+        "Section 2: Officially Valid Documents (OVD) Accepted",
+        1
+      ],
+      [
+        "• Standard 7.2: Two-Factor Authentication (2FA) enforcement for transactions above I2,000.",
+        1
+      ]
+    ],
+    "repeating_last_lines": [
+      [
+        "• Verification Protocol: Regulated under RBI Master Directions KYC-SEC-DIR-02.",
+        17
+      ],
+      [
+        "• Removes all balance and transaction limits; unlocks personal loans, credit cards, and wealth management.",
+        1
+      ],
+      [
+        "• Standard 7.1: Biometric authentication key exchange and hardware security module (HSM) isolation.",
+        1
+      ]
+    ],
+    "faq_start_page": 8,
+    "faq_line_samples": [
+      {
+        "page": 8,
+        "line": "Q001: What documents are required to complete Video KYC verification? (Security case 1)"
+      },
+      {
+        "page": 8,
+        "line": "Q002: What are the operating hours for Video KYC agents? (Security case 2)"
+      },
+      {
+        "page": 8,
+        "line": "Q003: When does an account become dormant due to inactivity? (Security case 3)"
+      },
+      {
+        "page": 8,
+        "line": "Q004: What is the customer liability policy if fraud is reported within 3 days? (Security case 4)"
+      },
+      {
+        "page": 9,
+        "line": "Q005: What is the emergency helpline number to report fraud or freeze my cards? (Security case 5)"
+      }
+    ],
+    "faq_total_items": 100,
+    "faq_blocks_count": 100,
+    "faq_distinct_questions": 100,
+    "faq_distinct_blocks": 100,
+    "faq_question_counts": {
+      "What documents are required to complete Video KYC verification? (Security case 1)": 1,
+      "What are the operating hours for Video KYC agents? (Security case 2)": 1,
+      "When does an account become dormant due to inactivity? (Security case 3)": 1,
+      "What is the customer liability policy if fraud is reported within 3 days? (Security case 4)": 1,
+      "What is the emergency helpline number to report fraud or freeze my cards? (Security case 5)": 1,
+      "What Officially Valid Documents (OVD) are accepted for KYC? (Security case 6)": 1,
+      "What is the transaction limit on a Minimum KYC account? (Security case 7)": 1,
+      "Can I complete Video KYC using a scanned soft copy of my PAN card? (Security case 8)": 1,
+      "How can I reactivate my dormant bank account? (Security case 9)": 1,
+      "When is Two-Factor Authentication (2FA) mandatory? (Security case 10)": 1,
+      "What documents are required to complete Video KYC verification? (Security case 11)": 1,
+      "What are the operating hours for Video KYC agents? (Security case 12)": 1,
+      "When does an account become dormant due to inactivity? (Security case 13)": 1,
+      "What is the customer liability policy if fraud is reported within 3 days? (Security case 14)": 1,
+      "What is the emergency helpline number to report fraud or freeze my cards? (Security case 15)": 1,
+      "What Officially Valid Documents (OVD) are accepted for KYC? (Security case 16)": 1,
+      "What is the transaction limit on a Minimum KYC account? (Security case 17)": 1,
+      "Can I complete Video KYC using a scanned soft copy of my PAN card? (Security case 18)": 1,
+      "How can I reactivate my dormant bank account? (Security case 19)": 1,
+      "When is Two-Factor Authentication (2FA) mandatory? (Security case 20)": 1
+    },
+    "faq_top_boilerplate_bullets": [
+      [
+        "• Verification Protocol: Regulated under RBI Master Directions <CODE>.",
+        100
+      ],
+      [
+        "• Security Event Log: Captured under SIEM audit stream <CODE>.",
+        100
+      ],
+      [
+        "• Escalation Protocol: Dispatched directly to FinBase Incident Response Team.",
+        100
+      ],
+      [
+        "• Regulatory reporting window: Within 6 hours of incident confirmation.",
+        100
+      ],
+      [
+        "• Verification check: Automated telemetry validation against transaction registry module <CODE>.",
+        3
+      ],
+      [
+        "• Risk parameter: Maximum permissible variance threshold set at <N.M>% for all standard audits.",
+        3
+      ],
+      [
+        "• Compliance sign-off: Mandatory bi-annual review by the Head of FinBase Regulatory Affairs.",
+        3
+      ],
+      [
+        "• Audit documentation: Retained in tamper-evident secure storage for a statutory period of 8 years.",
+        3
+      ],
+      [
+        "• Customer notification: Any change affecting service terms is published 30 calendar days in advance via official channels.",
+        3
+      ]
+    ],
+    "faq_section_refs": {
+      "Section 3": 30,
+      "Section 4": 20,
+      "Section 5": 10,
+      "Section 6": 10,
+      "Section 2": 10,
+      "Section 1": 10,
+      "Section 7": 10
+    },
+    "total_numbered_sections": 21,
+    "repeated_section_groups": [
+      {
+        "count": 14,
+        "sections": [
+          "Section 7: Information Security Architecture & Telemetry Standards 7",
+          "Section 8: Information Security Architecture & Telemetry Standards 8",
+          "Section 9: Information Security Architecture & Telemetry Standards 9",
+          "Section 10: Information Security Architecture & Telemetry Standards 10",
+          "Section 11: Information Security Architecture & Telemetry Standards 11",
+          "Section 12: Information Security Architecture & Telemetry Standards 12",
+          "Section 13: Information Security Architecture & Telemetry Standards 13",
+          "Section 14: Information Security Architecture & Telemetry Standards 14",
+          "Section 15: Information Security Architecture & Telemetry Standards 15",
+          "Section 16: Information Security Architecture & Telemetry Standards 16",
+          "Section 17: Information Security Architecture & Telemetry Standards 17",
+          "Section 18: Information Security Architecture & Telemetry Standards 18",
+          "Section 19: Information Security Architecture & Telemetry Standards 19",
+          "Section 20: Information Security Architecture & Telemetry Standards 20"
+        ],
+        "sample_len": 1245
+      }
+    ],
+    "pymupdf_table_pages": 6,
+    "pymupdf_table_count": 15,
+    "plumber_table_pages": 6,
+    "plumber_table_count": 15,
+    "table_continuations": [
+      {
+        "from_page": 3,
+        "to_page": 4,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ],
+        "to_first_row": [
+          "Mobile App VAPT",
+          "Static & Dynamic Analysis",
+          "Monthly",
+          "Independent Lab",
+          "OWASP MASVS"
+        ]
+      },
+      {
+        "from_page": 4,
+        "to_page": 5,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ],
+        "to_first_row": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ]
+      },
+      {
+        "from_page": 5,
+        "to_page": 6,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ],
+        "to_first_row": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ]
+      },
+      {
+        "from_page": 6,
+        "to_page": 7,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ],
+        "to_first_row": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ]
+      },
+      {
+        "from_page": 7,
+        "to_page": 8,
+        "from_cols": 5,
+        "to_cols": 5,
+        "from_header": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ],
+        "to_first_row": [
+          "Security Layer",
+          "Standard Implemented",
+          "Frequency",
+          "Audit Body",
+          "Certification"
+        ]
+      }
+    ],
+    "pymupdf_tables_sample": {
+      "3": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        },
+        {
+          "rows": 3,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "rows": 2,
+          "cols": 5,
+          "header": [
+            "Mobile App VAPT",
+            "Static & Dynamic Analysis",
+            "Monthly",
+            "Independent Lab",
+            "OWASP MASVS"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        },
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "rows": 5,
+          "cols": 5,
+          "header": [
+            "Security Layer",
+            "Standard Implemented",
+            "Frequency",
+            "Audit Body",
+            "Certification"
+          ]
+        }
+      ]
+    }
+  }
+]
