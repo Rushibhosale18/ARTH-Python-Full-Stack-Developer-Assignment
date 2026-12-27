@@ -1,5 +1,8 @@
 # FinBase Customer Support Assistant (RAG)
 
+**Live Demo:** [https://finbase-support-assistant-1qe5.onrender.com](https://finbase-support-assistant-1qe5.onrender.com)  
+*Note: Hosted on Render's free tier — the first request after inactivity may take about a minute to wake up.*
+
 Grounded FinTech customer-support assistant built over the 6 FinBase policy PDFs (`152` pages). Uses font-aware PDF/table extraction, alias-preserving deduplication, **two-pool hybrid retrieval** (`fastembed` ONNX + `BM25Okapi` via RRF), query rewriting for Hinglish/Marathi/follow-ups, deterministic citation & number verification, FastAPI, and a React + Vite + TypeScript UI.
 
 > **Evaluation transparency:** Every number below comes from reproducible scripts in this repo. `test_v2` (`18` unseen questions) was run **once** at commit `e072cac` with `gemini-2.5-flash` **before** switching to `gemini-3.5-flash-lite` and adding backoff/isolation rules; it was **not** re-run afterward. Full details: [docs/EVALUATION.md](docs/EVALUATION.md) · [docs/DATA_AUDIT.md](docs/DATA_AUDIT.md) · [docs/DECISIONS.md](docs/DECISIONS.md).
