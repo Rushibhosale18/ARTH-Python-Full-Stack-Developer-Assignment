@@ -8,6 +8,7 @@ from app.retrieval.hybrid import (
     apply_diversity_filter,
     apply_soft_category_boost,
     reciprocal_rank_fusion,
+    two_pool_search,
 )
 from app.retrieval.indexer import tokenize_bm25
 from app.schemas import Chunk
@@ -75,3 +76,42 @@ def test_relevance_gate_and_calibration() -> None:
     curve, thr = calibrate_threshold_curve([0.72, 0.68, 0.80], [0.40, 0.48])
     assert 0.48 <= thr <= 0.68
     assert len(curve) > 5
+
+
+def test_two_pool_search_never_lets_faq_crowd_out_policy(monkeypatch) -> None:
+    import app.retrieval.hybrid as hyb
+
+    p_chunks = [_chunk(f"p{i}", f"policy {i}") for i in range(4)]
+    f_chunks = [
+        _chunk(f"f{i}", f"faq {i}").model_copy(update={"block_type": "faq", "section_number": "23"})
+        for i in range(4)
+    ]
+
+    class FakeIdx:
+        def __init__(self, name: str, items: list[Chunk]) -> None:
+            self.name = name
+            self.items = items
+
+    def fake_dense(idx, query: str, top_n: int = 20, **kwargs):
+        score = 0.99 if idx.name == "faq" else 0.70
+        return [RetrievedChunk(c, score, dense_score=score) for c in idx.items[:top_n]]
+
+    def fake_bm25(idx, query: str, top_n: int = 20):
+        return [RetrievedChunk(c, 10.0, bm25_score=10.0) for c in idx.items[:top_n]]
+
+    monkeypatch.setattr(hyb, "dense_search", fake_dense)
+    monkeypatch.setattr(hyb, "bm25_search", fake_bm25)
+
+    p_hits, f_hits, max_sim = two_pool_search(
+        FakeIdx("policy", p_chunks),  # type: ignore[arg-type]
+        FakeIdx("faq", f_chunks),  # type: ignore[arg-type]
+        "any query",
+        k_policy=3,
+        k_faq=2,
+        mode="hybrid",
+    )
+    assert len(p_hits) == 3
+    assert len(f_hits) == 2
+    assert all(r.chunk.block_type == "policy" for r in p_hits)
+    assert all(r.chunk.block_type == "faq" for r in f_hits)
+    assert max_sim == 0.99

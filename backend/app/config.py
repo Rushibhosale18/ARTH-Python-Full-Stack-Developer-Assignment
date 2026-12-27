@@ -26,10 +26,12 @@ class Settings:
     bge_query_prefix: str = "Represent this sentence for searching relevant passages: "
     rrf_k: int = int(os.getenv("RRF_K", "60"))
     top_k: int = int(os.getenv("TOP_K", "5"))
+    policy_pool_k: int = int(os.getenv("POLICY_POOL_K", "8"))
+    faq_pool_k: int = int(os.getenv("FAQ_POOL_K", "2"))
     rerank_enabled: bool = os.getenv("RERANK_ENABLED", "false").lower() == "true"
     rerank_model: str = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
     rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "15"))
-    relevance_threshold: float = float(os.getenv("RELEVANCE_THRESHOLD", "0.55"))
+    relevance_threshold: float = float(os.getenv("RELEVANCE_THRESHOLD", "0.52"))
     llm_model: str = os.getenv("LLM_MODEL", "gemini-2.5-flash")
 
 

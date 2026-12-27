@@ -58,13 +58,19 @@ Each entry records what was chosen, alternatives considered, why, and the measur
 
 ## Phase 2 — Retrieval & Evaluation
 
-- **Decision:** Use **Config D (`dedup_no_faq`, `BAAI/bge-small-en-v1.5` dense + `BM25Okapi` via `RRF k=60`, `k=8`, `RERANK_ENABLED=false`)** as the primary retriever, with ChromaDB `anonymized_telemetry=False`.
-- **Alternatives:** Baseline 700/100 dense (`A`), no-dedup structured (`B`), dedup with FAQ (`C`/`D` with FAQ), diversity filter (`D+div`), ONNX cross-encoder reranker (`E`: `Xenova/ms-marco-MiniLM-L-6-v2`).
-- **Why:**
-  - **Dedup (`B → C`):** Without dedup, `hit@5` collapsed to `0.280` (dev) / `0.292` (test) because repeated FAQ and `Standards N` copies filled top-5. Dedup raised `hit@5` to `0.840` / `0.875`.
-  - **Excluding FAQ from primary index:** Removing FAQs jumped `MRR` from `0.561 → 0.850` (dev) and `0.616 → 0.896` (test) and doubled test multi-chunk `all@5` (`0.375 → 0.750`), because FAQs echoed conversational wording (and some cited wrong sections like `4.1`/`4.2`!). *Trade-off:* two FAQ-only conflict statements (`Luxe calendar year`, `loan tenure omitting 18`) require noting or secondary FAQ lookup in Phase 3.
-  - **Disabling reranker (`E`):** Added **`+96.3 MB` RSS** (`458.0 → 554.3 MB` total alongside 5 indices) and **`64×` slower p50 latency** (`12.6 → 807.9 ms` test) for **`+0.000` MRR** on test (`+1` multi-chunk hit). Too expensive for Render's 512 MB free tier.
-  - **Diversity filter (`D+div`):** `0.000` metric delta post-dedup; redundant once dedup collapses copies.
-  - **Relevance gate:** A pure top-1 dense cosine gate peaked at `0.71` on dev, wrongly blocking **44–46%** of answerable queries (especially Hinglish/Marathi/typos, `sim=0.485–0.605`) while still letting in-domain unanswerable `Q26` (`"30-year home loan"`, `sim=0.7165`) pass. In Phase 3, keep the gate conservative and rely on the grounded LLM's `not_found` classification.
-- **Measured effect:** See full tables and question-by-question failure log in [EVALUATION.md](file:///C:/Users/Rushi/.gemini/antigravity/scratch/finbase-rag/docs/EVALUATION.md).
+### Baseline (`88ad6db`, `test_v1` seen — superseded by Two-Pool below)
+- Single-pool ablation initially looked like `no_faq` beat `with_faq` on section MRR, but auditing all 60 FAQs ([find_faq_only_facts.py](file:///C:/Users/Rushi/.gemini/antigravity/scratch/finbase-rag/scripts/find_faq_only_facts.py)) proved dropping FAQs lost real FAQ-only facts (`DICGC ₹5,00,000` limit, `UPI cannot be cancelled`, `no P2P/P2M UPI fee`, `Cards -> Controls` per-card freeze/unfreeze, `U69` explanation, and 2 FAQ conflict phrasings).
+- Baseline also used a loose token heuristic for naive `A` chunks and had only 3 unanswerable queries. `test_v1` (25 Qs) is disclosed as **already seen**; a fresh **`test_v2` (18 Qs)** holdout was frozen at `eb0bf50` before any two-pool tuning and reserved to run **once** at the end of Phase 3.
+
+### Final Phase 2 Decision (strictly from `dev`, `35` Qs)
+- **Decision:** **Two-pool hybrid retrieval `TP_D_two_pool_rrf_8_2`** (`k_policy = 8` from `dedup_no_faq`, `k_faq = 2` from `dedup_faq_only`, `BAAI/bge-small-en-v1.5` + `BM25Okapi` via `RRF k = 60`, **`RERANK_ENABLED = false`**, **gate threshold `0.52`**), ChromaDB `anonymized_telemetry=False`.
+- **Alternatives:** Baseline 700/100 (`A`), no-dedup structured (`B`), single-pool `C`/`D`, two-pool `dense` (`TP_C`), pool sizes `5+2`, `6+1`, `6+2`, reranker (`E`).
+- **Why (dev numbers only):**
+  - **Unified evidence metric (`ev_all`):** `A_k5 = 0.704`, `A_k8 = 0.741`, `B = 0.667`, `C = 0.815`, `D_single = 0.852`, `TP_D 6+2 = 0.889`, **`TP_D 8+2 = 0.963` (`26/27`!)**.
+  - **Strict section metric (`s_all` / `multi_all` / `s_MRR`):** `B = 0.222 / 0.000 / 0.333`, `C = 0.593 / 0.273 / 0.583`, `D_single = 0.778 / 0.636 / 0.594`, **`TP_D 8+2 = 0.926 / 0.909 / 0.805`**, at `p50 = 22.3 ms`, `p95 = 23.9 ms`.
+  - **Two pools preserve FAQ-only facts** while guaranteeing policy/table/ops always occupy the first 8 slots and outrank FAQs on conflicts (`k_faq = 2` beat `k_faq = 1` on `ev_hit`: `0.963` vs `0.926`).
+  - **Reranker stays OFF:** `TP_D 8+2` already gets `26/27` evidence hits and `25/27` section hits at `22.3 ms` p50; in the baseline measurement, loading `Xenova/ms-marco-MiniLM-L-6-v2` added `+96.3 MB` RSS (`458.0 → 554.3 MB`) and ~`64×` slower latency.
+  - **Low gate threshold (`0.52`):** Blocks `3/4` clearly off-topic dev queries (`weather`, `quicksort`, `butter chicken`) with **`0/27` false abstentions**. In-domain unsupported queries (`education loan`, `car loan`, `NRI`, `overdraft`) flow to the grounded LLM for `not_found`.
+- **Measured effect:** Full tables and remaining dev failure log in [EVALUATION.md](file:///C:/Users/Rushi/.gemini/antigravity/scratch/finbase-rag/docs/EVALUATION.md).
+
 

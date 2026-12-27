@@ -156,3 +156,58 @@ def apply_diversity_filter(
         if len(kept) >= top_k:
             break
     return kept
+
+
+def two_pool_search(
+    policy_index: RetrievalIndex,
+    faq_index: RetrievalIndex,
+    query: str,
+    *,
+    k_policy: int = 6,
+    k_faq: int = 2,
+    mode: str = "hybrid",
+    reranker: object | None = None,
+    rerank_candidates: int = 15,
+    k_rrf: int | None = None,
+) -> tuple[list[RetrievedChunk], list[RetrievedChunk], float]:
+    """Retrieve policy/table/ops and FAQ chunks in two separate pools.
+
+    Guarantees FAQ chunks can NEVER crowd out authoritative policy/table/ops
+    sources, and policy chunks always precede FAQ chunks so policy outranks
+    FAQ on conflicts. Returns (policy_hits, faq_hits, max_top_dense_sim).
+    """
+    cand_p = max(k_policy, rerank_candidates) if mode in ("hybrid", "rerank") else k_policy
+    p_dense = dense_search(policy_index, query, top_n=cand_p)
+    p_top_sim = p_dense[0].dense_score if p_dense and p_dense[0].dense_score is not None else 0.0
+
+    if mode == "dense":
+        p_ranked = p_dense
+    elif mode == "hybrid":
+        p_bm25 = bm25_search(policy_index, query, top_n=cand_p)
+        p_ranked = reciprocal_rank_fusion(p_dense, p_bm25, k_rrf=k_rrf)
+    elif mode == "rerank":
+        p_bm25 = bm25_search(policy_index, query, top_n=cand_p)
+        p_fused = reciprocal_rank_fusion(p_dense, p_bm25, k_rrf=k_rrf)[:rerank_candidates]
+        if reranker is None:
+            raise ValueError("reranker must be provided when mode='rerank'")
+        p_ranked = reranker.rerank(query, p_fused, top_k=len(p_fused))  # type: ignore[attr-defined]
+    else:
+        raise ValueError(f"Unknown mode: {mode}")
+
+    policy_hits = p_ranked[:k_policy]
+
+    if k_faq <= 0:
+        return policy_hits, [], p_top_sim
+
+    cand_f = max(k_faq, 10) if mode in ("hybrid", "rerank") else k_faq
+    f_dense = dense_search(faq_index, query, top_n=cand_f)
+    f_top_sim = f_dense[0].dense_score if f_dense and f_dense[0].dense_score is not None else 0.0
+
+    if mode == "dense":
+        f_ranked = f_dense
+    else:
+        f_bm25 = bm25_search(faq_index, query, top_n=cand_f)
+        f_ranked = reciprocal_rank_fusion(f_dense, f_bm25, k_rrf=k_rrf)
+
+    faq_hits = f_ranked[:k_faq]
+    return policy_hits, faq_hits, max(p_top_sim, f_top_sim)
