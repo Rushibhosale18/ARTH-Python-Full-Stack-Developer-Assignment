@@ -72,5 +72,22 @@ Each entry records what was chosen, alternatives considered, why, and the measur
   - **Reranker stays OFF:** `TP_D 8+2` already gets `26/27` evidence hits and `25/27` section hits at `22.3 ms` p50; in the baseline measurement, loading `Xenova/ms-marco-MiniLM-L-6-v2` added `+96.3 MB` RSS (`458.0 → 554.3 MB`) and ~`64×` slower latency.
   - **Low gate threshold (`0.52`):** Blocks `3/4` clearly off-topic dev queries (`weather`, `quicksort`, `butter chicken`) with **`0/27` false abstentions**. In-domain unsupported queries (`education loan`, `car loan`, `NRI`, `overdraft`) flow to the grounded LLM for `not_found`.
 - **Measured effect:** Full tables and remaining dev failure log in [EVALUATION.md](file:///C:/Users/Rushi/.gemini/antigravity/scratch/finbase-rag/docs/EVALUATION.md).
+- **Fair `k=10` baseline addition (Phase 3 start):** Added `A_baseline_dense_k10` (`ev_all = 0.741`, `ev_hit = 0.963`, `ev_rec = 0.858`, `ev_MRR = 0.864`, `p50 = 10.6 ms`). At identical `k = 10`, `TP_D_two_pool_rrf_8_2` leads on `ev_all` by **`+0.222` (`0.741 → 0.963`)**.
+
+---
+
+## Phase 3 — Grounded Generation
+
+- **Decision:** Use **`gemini-2.5-flash` (`thinking_budget = 0`, `temperature = 0.0`, JSON mode)** via the `google-genai` SDK behind a small `LLMClient` protocol with SHA-256 disk caching and `4.5s` rate throttling.
+- **Alternatives:** `gemini-3.8-flash` (available on key, **rejected for latency**: took `58.7s–109.0s` per query on dev with default thinking enabled vs **`1.3s–1.9s`** raw / `4.6s–4.9s` throttled on `gemini-2.5-flash` with `thinking_budget = 0`); `gemini-2.5-flash-lite` (failed JSON mode on `v1`).
+- **Why key design choices:**
+  - **FAQ section-ref stripping:** Strips `"Under Section X"`, `"As per Section X"`, and `"[Reference ...]"` from FAQ text *sent to the LLM only* so wrong FAQ citations (`4.1`/`4.2`) never leak into answers; citations are built server-side from chunk metadata only.
+  - **Query rewriter (before retrieval & gate):** Translates Hinglish/Marathi/non-ASCII and resolves multi-turn follow-ups before retrieval and gating; rejects any rewrite that introduces unseen numbers. Removed English pronoun `"me"` after dev caught an unnecessary rewrite on `Q61`.
+  - **Deterministic number verifier:** Normalizes `₹`, commas, lakh/`L`, `%`, `T+N`; preserves malformed tokens (`₹1,00,0`, `₹5,00,0`) as distinct keys so silent repairs fail verification; allows numbers supplied in the user's question; **blocks unsupported arithmetic** (tested on `₹5,00,000` savings slab and `₹2,00,000` processing fee).
+  - **Bounded TTL memory + single retry + safe fallback:** Retries once on JSON/citation/number failure (`retry_count = 1` on `dev` and `test_v2`, self-correcting `Q25` and `Q74`); falls back to retrieved passages + notice on error/429 without crashing.
+- **Measured effect:**
+  - **`dev` (35 Qs, after root-cause fixes):** `answer_correctness = 0.815`, `status_accuracy = 0.886`, `groundedness = 0.943`, `citation_all_accuracy = 0.943`, `abstention_accuracy = 1.000`, `false_abstention_rate = 0.111` (2 transient API fallbacks + 1 known retrieval miss `Q34`), `p50 = 4,589 ms`, `avg_tokens = 2,727`.
+  - **`test_v2` (18 unseen Qs, run ONCE unchanged):** `answer_correctness = 0.833`, `status_accuracy = 0.889`, `groundedness = 0.944`, `citation_hit_accuracy = 0.944`, `citation_all_accuracy = 0.889`, **`abstention_accuracy = 1.000` (`6/6`), `false_abstention_rate = 0.000` (`0/12`)**, `p50 = 4,915 ms`, `p95 = 7,183 ms`, `avg_tokens = 2,816`.
+
 
 

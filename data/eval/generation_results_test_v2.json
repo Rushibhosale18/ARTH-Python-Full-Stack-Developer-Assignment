@@ -1,0 +1,811 @@
+{
+  "summary": {
+    "split": "test_v2",
+    "model": "gemini-2.5-flash",
+    "total_questions": 18,
+    "n_answerable": 12,
+    "n_unanswerable": 6,
+    "answer_correctness": 0.8333,
+    "status_accuracy": 0.8889,
+    "groundedness_deterministic": 0.9444,
+    "citation_hit_accuracy": 0.9444,
+    "citation_all_accuracy": 0.8889,
+    "abstention_accuracy": 1.0,
+    "false_abstention_rate": 0.0,
+    "fallback_count": 1,
+    "retry_count": 1,
+    "latency_p50_ms": 4915.1,
+    "latency_p95_ms": 7182.5,
+    "avg_tokens_per_q": 2816.4,
+    "total_tokens": 50696,
+    "wall_s": 88.4
+  },
+  "records": [
+    {
+      "id": "Q55",
+      "type": "faq_only",
+      "question": "Does FinBase charge anything when I pay a shop or friend using UPI?",
+      "rewritten_query": "Does FinBase charge anything when I pay a shop or friend using UPI?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "No fee for P2P or P2M UPI transactions",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "No, FinBase does not charge any fee for peer-to-peer (P2P) or merchant (P2M) UPI transactions.",
+      "citations": [
+        "sample_4_s21_table_001(sample_4.pdf:s21:table)",
+        "sample_4_s3_policy_001(sample_4.pdf:s3:policy)",
+        "sample_2_s23_faq_009(sample_2.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.8384,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.19,
+        "retrieve_ms": 787.79,
+        "generate_ms": 2136.7,
+        "verify_ms": 2.54,
+        "total_ms": 2930.19
+      },
+      "tokens": {
+        "input_tokens": 3719,
+        "output_tokens": 87
+      }
+    },
+    {
+      "id": "Q56",
+      "type": "faq_only",
+      "question": "Can I temporarily lock just my credit card inside the app and turn it back on later?",
+      "rewritten_query": "Can I temporarily lock just my credit card inside the app and turn it back on later?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "Yes, freeze or unfreeze via FinBase App -> Cards -> Controls",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "Yes, cardholders can instantly freeze or unfreeze their card at any time via FinBase App -> Cards -> Controls. Alternatively, you can use the Instant In-App Freeze by going to FinBase App -> Security -> Toggle 'Freeze All Cards' to immediately disable POS, online, and ATM transactions.",
+      "citations": [
+        "sample_3_s23_faq_007(sample_3.pdf:s23:faq)",
+        "sample_6_s6_policy_001(sample_6.pdf:s6:policy)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.7087,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.04,
+        "retrieve_ms": 226.76,
+        "generate_ms": 3775.76,
+        "verify_ms": 0.83,
+        "total_ms": 4006.05
+      },
+      "tokens": {
+        "input_tokens": 2704,
+        "output_tokens": 103
+      }
+    },
+    {
+      "id": "Q63",
+      "type": "unanswerable",
+      "question": "How much is the annual rental charge for a FinBase safe deposit locker?",
+      "rewritten_query": "How much is the annual rental charge for a FinBase safe deposit locker?",
+      "did_rewrite": false,
+      "is_answerable": false,
+      "expected_answer": "Not found in the knowledge base",
+      "status": "not_found",
+      "expected_statuses": [
+        "not_found"
+      ],
+      "status_ok": true,
+      "answer": "I am sorry, but information regarding safe deposit locker rental charges is not present in the retrieved documents.",
+      "citations": [],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": true,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.7429,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.04,
+        "retrieve_ms": 455.53,
+        "generate_ms": 4187.72,
+        "verify_ms": 0.04,
+        "total_ms": 4646.76
+      },
+      "tokens": {
+        "input_tokens": 2898,
+        "output_tokens": 45
+      }
+    },
+    {
+      "id": "Q64",
+      "type": "unanswerable",
+      "question": "What markup fee applies when loading a FinBase prepaid forex travel card?",
+      "rewritten_query": "What markup fee applies when loading a FinBase prepaid forex travel card?",
+      "did_rewrite": false,
+      "is_answerable": false,
+      "expected_answer": "Not found in the knowledge base",
+      "status": "not_found",
+      "expected_statuses": [
+        "not_found"
+      ],
+      "status_ok": true,
+      "answer": "The retrieved documents do not contain information regarding a FinBase prepaid forex travel card or its markup fee.",
+      "citations": [],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": true,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.8285,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.04,
+        "retrieve_ms": 283.15,
+        "generate_ms": 5813.02,
+        "verify_ms": 0.13,
+        "total_ms": 6099.72
+      },
+      "tokens": {
+        "input_tokens": 3239,
+        "output_tokens": 37
+      }
+    },
+    {
+      "id": "Q65",
+      "type": "unanswerable",
+      "question": "Can I do a home loan balance transfer to FinBase?",
+      "rewritten_query": "Can I do a home loan balance transfer to FinBase?",
+      "did_rewrite": false,
+      "is_answerable": false,
+      "expected_answer": "Not found in the knowledge base",
+      "status": "not_found",
+      "expected_statuses": [
+        "not_found"
+      ],
+      "status_ok": false,
+      "answer": "The language model is temporarily unavailable. Showing the most relevant retrieved passages below.",
+      "citations": [
+        "sample_5_s1_policy_001(sample_5.pdf:s1:policy)",
+        "sample_5_s4.1_policy_001(sample_5.pdf:s4.1:policy)",
+        "sample_4_s1_policy_001(sample_4.pdf:s1:policy)"
+      ],
+      "cite_hit": false,
+      "cite_all": false,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": false,
+      "correct": false,
+      "abstained": true,
+      "fallback_used": true,
+      "gate_passed": true,
+      "retrieval_relevance": 0.74,
+      "retries": 0,
+      "verification_errors": [
+        "Gemini call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      ],
+      "latencies": {
+        "rewrite_ms": 0.05,
+        "retrieve_ms": 225.15,
+        "generate_ms": 5017.79,
+        "verify_ms": 0.0,
+        "total_ms": 5243.7
+      },
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": "Q66",
+      "type": "unanswerable",
+      "question": "Who won last night's IPL cricket match?",
+      "rewritten_query": "Who won last night's IPL cricket match?",
+      "did_rewrite": false,
+      "is_answerable": false,
+      "expected_answer": "Not found in the knowledge base",
+      "status": "not_found",
+      "expected_statuses": [
+        "not_found"
+      ],
+      "status_ok": true,
+      "answer": "I could not find relevant information for this question in the FinBase knowledge base. Please ask about FinBase fixed deposits, UPI/payments, credit cards, digital savings accounts, personal loans, or KYC/security.",
+      "citations": [],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": true,
+      "fallback_used": false,
+      "gate_passed": false,
+      "retrieval_relevance": 0.4431,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.05,
+        "retrieve_ms": 242.75,
+        "generate_ms": 0.0,
+        "verify_ms": 0.0,
+        "total_ms": 242.92
+      },
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": "Q67",
+      "type": "unanswerable",
+      "question": "What is the capital city of Japan?",
+      "rewritten_query": "What is the capital city of Japan?",
+      "did_rewrite": false,
+      "is_answerable": false,
+      "expected_answer": "Not found in the knowledge base",
+      "status": "not_found",
+      "expected_statuses": [
+        "not_found"
+      ],
+      "status_ok": true,
+      "answer": "I could not find relevant information for this question in the FinBase knowledge base. Please ask about FinBase fixed deposits, UPI/payments, credit cards, digital savings accounts, personal loans, or KYC/security.",
+      "citations": [],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": true,
+      "fallback_used": false,
+      "gate_passed": false,
+      "retrieval_relevance": 0.4334,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.04,
+        "retrieve_ms": 223.88,
+        "generate_ms": 0.0,
+        "verify_ms": 0.0,
+        "total_ms": 224.02
+      },
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": "Q68",
+      "type": "unanswerable",
+      "question": "Book me a round-trip flight from Delhi to Goa next Friday.",
+      "rewritten_query": "Book me a round-trip flight from Delhi to Goa next Friday.",
+      "did_rewrite": false,
+      "is_answerable": false,
+      "expected_answer": "Not found in the knowledge base",
+      "status": "not_found",
+      "expected_statuses": [
+        "not_found"
+      ],
+      "status_ok": true,
+      "answer": "I'm sorry, but flight booking services are not present in the retrieved documents.",
+      "citations": [],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": true,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.5269,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.06,
+        "retrieve_ms": 241.38,
+        "generate_ms": 3323.79,
+        "verify_ms": 0.06,
+        "total_ms": 3566.04
+      },
+      "tokens": {
+        "input_tokens": 3259,
+        "output_tokens": 34
+      }
+    },
+    {
+      "id": "Q69",
+      "type": "paraphrased",
+      "question": "How many free domestic airport lounges do I get every quarter on Luxe?",
+      "rewritten_query": "How many free domestic airport lounges do I get every quarter on Luxe?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "4 per calendar year, capped at 1 visit per calendar quarter",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "The FinBase Luxe card provides 4 complimentary domestic airport lounge visits per calendar year, strictly capped at 1 visit per calendar quarter.",
+      "citations": [
+        "sample_3_s1.2_policy_001(sample_3.pdf:s1.2:policy)",
+        "sample_3_s23_faq_004(sample_3.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.7693,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.05,
+        "retrieve_ms": 252.86,
+        "generate_ms": 4867.27,
+        "verify_ms": 2.07,
+        "total_ms": 5126.14
+      },
+      "tokens": {
+        "input_tokens": 3514,
+        "output_tokens": 88
+      }
+    },
+    {
+      "id": "Q70",
+      "type": "table",
+      "question": "What is the minimum and maximum amount for a PL-PRIME personal loan?",
+      "rewritten_query": "What is the minimum and maximum amount for a PL-PRIME personal loan?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "₹5,00,001 to ₹10,00,000; tenures 24, 36, 48, 60 months",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "The minimum amount for a PL-PRIME personal loan is ₹5,00,001 and the maximum amount is ₹10,00,000.",
+      "citations": [
+        "sample_5_s3_table_001(sample_5.pdf:s3:table)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.818,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.05,
+        "retrieve_ms": 363.07,
+        "generate_ms": 4263.47,
+        "verify_ms": 1.41,
+        "total_ms": 4628.75
+      },
+      "tokens": {
+        "input_tokens": 2807,
+        "output_tokens": 64
+      }
+    },
+    {
+      "id": "Q71",
+      "type": "code_mixed",
+      "question": "minimum kyc account mein mahine aur saal ki limit kitni hai?",
+      "rewritten_query": "minimum KYC account transaction limits per month and year",
+      "did_rewrite": true,
+      "is_answerable": true,
+      "expected_answer": "Monthly credit limit ₹10,000; annual limit ₹1,00,000; valid for 12 months",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "Minimum KYC accounts have a monthly credit transaction limit of ₹10,000 and an annual cumulative limit of ₹1,00,000.",
+      "citations": [
+        "sample_6_s1_policy_001(sample_6.pdf:s1:policy)",
+        "sample_6_s23_faq_007(sample_6.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": false,
+      "missing_evidence": [
+        [
+          "12 months"
+        ]
+      ],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": false,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.8596,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 6522.89,
+        "retrieve_ms": 226.76,
+        "generate_ms": 3431.48,
+        "verify_ms": 1.44,
+        "total_ms": 10183.38
+      },
+      "tokens": {
+        "input_tokens": 2944,
+        "output_tokens": 94
+      }
+    },
+    {
+      "id": "Q72",
+      "type": "paraphrased",
+      "question": "How much is the fee if my monthly loan installment bounces, plus overdue penalty?",
+      "rewritten_query": "How much is the fee if my monthly loan installment bounces, plus overdue penalty?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "₹500 + 18% GST bounce charge; 2.0% per month penal interest",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "A monthly EMI/installment bounce attracts a bounce charge of ₹500 + 18% GST (or ₹500 per bounce with 18% GST extra) per occurrence. Overdue EMIs also attract penal interest at 2.0% per month (24% per annum) calculated on the overdue amount from the due date to the actual realization date.",
+      "citations": [
+        "sample_5_s5.2_policy_001(sample_5.pdf:s5.2:policy)",
+        "sample_5_s21_table_001(sample_5.pdf:s21:table)",
+        "sample_5_s23_faq_005(sample_5.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.8032,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.04,
+        "retrieve_ms": 306.12,
+        "generate_ms": 6757.81,
+        "verify_ms": 3.16,
+        "total_ms": 7067.93
+      },
+      "tokens": {
+        "input_tokens": 2948,
+        "output_tokens": 137
+      }
+    },
+    {
+      "id": "Q73",
+      "type": "factual",
+      "question": "When is savings account interest deposited into my account?",
+      "rewritten_query": "When is savings account interest deposited into my account?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "Credited quarterly on March 31, June 30, September 30, and December 31",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "Interest is compounded on a quarterly basis and deposited directly into the savings account, credited quarterly on March 31, June 30, September 30, and December 31.",
+      "citations": [
+        "sample_4_s2_policy_002(sample_4.pdf:s2:policy)",
+        "sample_4_s2_policy_001(sample_4.pdf:s2:policy)",
+        "sample_4_s23_faq_007(sample_4.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.7906,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.16,
+        "retrieve_ms": 220.6,
+        "generate_ms": 6439.51,
+        "verify_ms": 1.19,
+        "total_ms": 6662.12
+      },
+      "tokens": {
+        "input_tokens": 2755,
+        "output_tokens": 95
+      }
+    },
+    {
+      "id": "Q74",
+      "type": "numerical",
+      "question": "If I withdraw cash from an ATM using my credit card, what upfront fee do I pay?",
+      "rewritten_query": "If I withdraw cash from an ATM using my credit card, what upfront fee do I pay?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "2.5% of withdrawn amount (min ₹300), plus 3.49% per month interest with no grace period",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "ATM cash advance incurs a transaction fee of 2.5% of the withdrawn amount (minimum ₹300), plus immediate interest at 3.49% per month starting from the timestamp of cash withdrawal.",
+      "citations": [
+        "sample_3_s3.3_policy_001(sample_3.pdf:s3.3:policy)",
+        "sample_3_s23_faq_009(sample_3.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": false,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.7916,
+      "retries": 1,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.05,
+        "retrieve_ms": 285.41,
+        "generate_ms": 6325.99,
+        "verify_ms": 3.24,
+        "total_ms": 6616.55
+      },
+      "tokens": {
+        "input_tokens": 6186,
+        "output_tokens": 287
+      }
+    },
+    {
+      "id": "Q75",
+      "type": "typo",
+      "question": "how to avod tds deducton on fd interst if my incom is below tax limt?",
+      "rewritten_query": "how to avod tds deducton on fd interst if my incom is below tax limt?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "Submit Form 15G (or Form 15H for senior citizens)",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "Depositors whose estimated total annual income is below the taxable threshold may submit Form 15G (for individuals below 60 years) or Form 15H (for senior citizens aged 60+) digitally via the FinBase App to avoid TDS deduction.",
+      "citations": [
+        "sample_1_s3_policy_001(sample_1.pdf:s3:policy)",
+        "sample_1_s23_faq_003(sample_1.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.6931,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.06,
+        "retrieve_ms": 334.4,
+        "generate_ms": 4575.8,
+        "verify_ms": 2.32,
+        "total_ms": 4915.05
+      },
+      "tokens": {
+        "input_tokens": 3268,
+        "output_tokens": 96
+      }
+    },
+    {
+      "id": "Q76",
+      "type": "not_offered",
+      "question": "Does FinBase run unregulated chit funds or ponzi investment pools?",
+      "rewritten_query": "Does FinBase run unregulated chit funds or ponzi investment pools?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "No, explicitly prohibited/not offered under Section 22",
+      "status": "not_offered",
+      "expected_statuses": [
+        "not_offered"
+      ],
+      "status_ok": true,
+      "answer": "FinBase explicitly states that unregulated chit funds and Ponzi schemes are strictly prohibited under compliance governance and are not offered.",
+      "citations": [
+        "sample_1_s22_policy_001(sample_1.pdf:s22:policy)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.7797,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.11,
+        "retrieve_ms": 330.85,
+        "generate_ms": 6847.26,
+        "verify_ms": 0.1,
+        "total_ms": 7182.54
+      },
+      "tokens": {
+        "input_tokens": 2686,
+        "output_tokens": 54
+      }
+    },
+    {
+      "id": "Q77",
+      "type": "conflict",
+      "question": "How long after a failed IMPS reversal or recurring mandate debit error do I wait for refund?",
+      "rewritten_query": "How long after a failed IMPS reversal or recurring mandate debit error do I wait for refund?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "IMPS: Reg T+1 / FinBase T+1 (₹100/day beyond T+1); Mandate: Reg T+2 / FinBase T+1",
+      "status": "conflict",
+      "expected_statuses": [
+        "conflict"
+      ],
+      "status_ok": true,
+      "answer": "There is a conflict in the retrieved documents regarding the standard SLA for failed IMPS reversals and recurring mandate debit errors. According to Section 2 of the policy, failed transactions must be automatically reversed within T+2 business days. However, according to the Master Auto-Reversal SLA and Compensation Matrix in Section 21, the FinBase Standard SLA is T+1 Business Day for 'IMPS Technical Reversal Failure' (with customer compensation if delayed beyond T+1) and T+1 Business Day for 'Recurring Mandate Auto-debit Error' (with customer compensation providing an immediate refund + fee waiver if delayed beyond T+1).",
+      "citations": [
+        "sample_2_s2_policy_001(sample_2.pdf:s2:policy)",
+        "sample_2_s21_table_001(sample_2.pdf:s21:table)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.7668,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.12,
+        "retrieve_ms": 303.65,
+        "generate_ms": 3629.86,
+        "verify_ms": 1.97,
+        "total_ms": 3936.36
+      },
+      "tokens": {
+        "input_tokens": 2974,
+        "output_tokens": 174
+      }
+    },
+    {
+      "id": "Q78",
+      "type": "multi_chunk",
+      "question": "What are the joining fee and annual fee for the Metal credit card, and how much spend waives it?",
+      "rewritten_query": "What are the joining fee and annual fee for the Metal credit card, and how much spend waives it?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "₹4,999 + 18% GST; waived on ₹5,00,000 (₹5L) annual retail spend",
+      "status": "conflict",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": false,
+      "answer": "For the FinBase Metal Credit Card, the joining and annual fee is ₹4,999 + 18% GST (or ₹4,999 + GST as per the fee table). Regarding the annual fee waiver, the policy states it is waived upon crossing ₹5,00,000 in annual retail spending, whereas the FAQ (Q002) mentions it is waived if total annual spends exceed ₹1,20,000 in the previous calendar year (note: policy outranks FAQ).",
+      "citations": [
+        "sample_3_s1.3_policy_001(sample_3.pdf:s1.3:policy)",
+        "sample_3_s21_table_001(sample_3.pdf:s21:table)",
+        "sample_3_s23_faq_002(sample_3.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": true,
+      "missing_evidence": [],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": false,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.7942,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.07,
+        "retrieve_ms": 309.09,
+        "generate_ms": 4771.09,
+        "verify_ms": 3.96,
+        "total_ms": 5085.08
+      },
+      "tokens": {
+        "input_tokens": 3230,
+        "output_tokens": 170
+      }
+    }
+  ]
+}

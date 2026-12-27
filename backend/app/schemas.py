@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 BlockType = Literal["policy", "table", "faq", "ops"]
 ChunkStrategy = Literal["structured", "baseline"]
+ChatStatus = Literal["answered", "not_offered", "not_found", "conflict", "clarify"]
 
 
 class DocumentMeta(BaseModel):
@@ -67,3 +68,58 @@ class Chunk(BaseModel):
     aliases: list[str] = Field(default_factory=list)
     duplicate_count: int = 1
     strategy: ChunkStrategy = "structured"
+
+
+class Citation(BaseModel):
+    """Server-built citation derived strictly from chunk metadata (never LLM text)."""
+
+    chunk_id: str
+    document: str
+    document_title: str
+    section_number: str
+    section_title: str
+    block_type: BlockType
+    page_start: int
+    page_end: int
+    text: str
+    malformed_values: list[str] = Field(default_factory=list)
+    retrieval_relevance: float | None = None
+
+
+class StageLatencies(BaseModel):
+    """Per-stage wall-clock latencies in milliseconds."""
+
+    rewrite_ms: float = 0.0
+    retrieve_ms: float = 0.0
+    generate_ms: float = 0.0
+    verify_ms: float = 0.0
+    total_ms: float = 0.0
+
+
+class TokenUsage(BaseModel):
+    """LLM token usage counters for observability."""
+
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
+class ChatResponse(BaseModel):
+    """Structured API/service response for a single user turn."""
+
+    status: ChatStatus
+    answer: str
+    citations: list[Citation] = Field(default_factory=list)
+    conversation_id: str
+    original_query: str
+    rewritten_query: str
+    did_rewrite: bool = False
+    retrieval_relevance: float | None = None
+    gate_passed: bool = True
+    fallback_used: bool = False
+    notice: str | None = None
+    verification_errors: list[str] = Field(default_factory=list)
+    retries: int = 0
+    latencies: StageLatencies = Field(default_factory=StageLatencies)
+    tokens: TokenUsage = Field(default_factory=TokenUsage)
+    model: str = ""
+

@@ -22,3 +22,4 @@ frontend/dist/
 Thumbs.db
 backend/vector_store/
 data/chroma/
+data/cache/

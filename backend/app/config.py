@@ -32,7 +32,14 @@ class Settings:
     rerank_model: str = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
     rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "15"))
     relevance_threshold: float = float(os.getenv("RELEVANCE_THRESHOLD", "0.52"))
+    rewrite_enabled: bool = os.getenv("REWRITE_ENABLED", "true").lower() == "true"
     llm_model: str = os.getenv("LLM_MODEL", "gemini-2.5-flash")
+    llm_thinking_budget: int = int(os.getenv("LLM_THINKING_BUDGET", "0"))
+    llm_min_interval_s: float = float(os.getenv("LLM_MIN_INTERVAL_S", "4.5"))
+    llm_max_retries: int = int(os.getenv("LLM_MAX_RETRIES", "1"))
+    llm_cache_dir: Path = REPO_ROOT / "data" / "cache" / "llm"
+    memory_max_turns: int = int(os.getenv("MEMORY_MAX_TURNS", "6"))
+    memory_ttl_seconds: int = int(os.getenv("MEMORY_TTL_SECONDS", "1800"))
 
 
 settings = Settings()

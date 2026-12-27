@@ -352,6 +352,7 @@ def main() -> None:
     specs = [
         ("A_baseline_dense_k5", {"kind": "single", "mode": "dense", "idx_main": idx_base, "top_k": 5, "is_baseline": True}),
         ("A_baseline_dense_k8", {"kind": "single", "mode": "dense", "idx_main": idx_base, "top_k": 8, "is_baseline": True}),
+        ("A_baseline_dense_k10", {"kind": "single", "mode": "dense", "idx_main": idx_base, "top_k": 10, "is_baseline": True}),
         ("B_struct_nodedup_dense_k5", {"kind": "single", "mode": "dense", "idx_main": idx_nodedup, "top_k": 5}),
         ("C_dedup_single_dense_k5", {"kind": "single", "mode": "dense", "idx_main": idx_dedup, "top_k": 5}),
         ("D_dedup_single_rrf_k5", {"kind": "single", "mode": "hybrid", "idx_main": idx_dedup, "top_k": 5}),
