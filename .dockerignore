@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+backend/.venv
+frontend/node_modules
+data/cache
+docs/AIML_Engineering_Assignment.docx
+*.log
