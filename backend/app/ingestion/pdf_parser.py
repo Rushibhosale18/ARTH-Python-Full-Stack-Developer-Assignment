@@ -19,7 +19,11 @@ from typing import Any
 
 import fitz  # PyMuPDF
 
-from app.ingestion.table_parser import ExtractedTable, extract_page_tables, format_table_row
+from app.ingestion.table_parser import (
+    ExtractedTable,
+    extract_page_tables,
+    format_table_row,
+)
 from app.schemas import BlockType, DocumentMeta, ParsedBlock
 
 # Body heading regexes (never applied to TOC lines).
@@ -29,14 +33,50 @@ _EXPLICIT_SUBSECTION_RE = re.compile(r"^Section\s+(\d+\.\d+)\s*:\s*(.+)$")
 _NUMBERED_SUBSECTION_RE = re.compile(r"^(\d+\.\d+)\s+([A-Z][^\n]+)$")
 _FAQ_ITEM_RE = re.compile(r"^(Q\d{1,3})\s*:\s*(.+)$")
 
-# Rule/clause/standard code extraction for metadata & dedup aliases.
-_CLAUSE_CODE_RE = re.compile(r"\b[A-Z]{2,}(?:-[A-Z0-9]+){1,4}\b")
+# Explicit patterns for FinBase generated rule/clause/audit/row-ID codes ONLY.
+# Excludes real product/standard names such as AES-256, SHA-256, PCI-DSS,
+# MMTC-PAMP, FIN-BASE, PL-MICRO, PL-CORE, PL-PRIME, PL-EXECUTIVE.
+_REAL_CODE_PATTERNS: tuple[str, ...] = (
+    r"WLT-CAT-\d+",
+    r"WLTH-POL-\d+",
+    r"WLTH-SEBI-\d+",
+    r"PAY-REC-\d+",
+    r"PAY-SOP-\d+",
+    r"PAY-ERR-\d+",
+    r"CC-BILL-\d+",
+    r"CC-RULE-\d+",
+    r"CC-SEC-\d+",
+    r"SAV-AUD-\d+",
+    r"SAV-CAT-\d+",
+    r"SAV-RULE-\d+",
+    r"SAV-OPS-\d+",
+    r"PL-REG-\d+",
+    r"PL-VAL-\d+",
+    r"PL-\d{2}",
+    r"MET-PL-\d+",
+    r"KYC-SEC-DIR-\d+",
+    r"SEC-LOG-\d+",
+    r"SEC-POL-\d+",
+    r"FB-PAY-MEC-\d+",
+    r"FB-CCO-\d+",
+    r"FB-SAV-OPS-\d+",
+    r"FB-WLTH-\d+",
+    r"FB-OPS-\d+",
+    r"FB-SEC-STD-\d+",
+    r"FB-STD-KYC-\d+",
+    r"FB-STD-FDW-\d+",
+    r"REG-\d+",
+)
+REAL_CODE_RE = re.compile(r"\b(?:" + "|".join(_REAL_CODE_PATTERNS) + r")\b")
 
 # Malformed currency values like ₹1,00,0 or ₹5,00,0 (final comma group < 3 digits).
 _MALFORMED_CURRENCY_RE = re.compile(r"₹\s*\d{1,3}(?:,\d{1,3})+")
 
 # Repeated operational / standards section titles (identified generically).
-_OPS_TITLE_RE = re.compile(r"\b(?:Standards|Operational Procedures|Telemetry|Processing Rules|Gateway Mechanics|Risk & Asset Management)\b", re.I)
+_OPS_TITLE_RE = re.compile(
+    r"\b(?:Standards|Operational Procedures|Telemetry|Processing Rules|Gateway Mechanics|Risk & Asset Management)\b",
+    re.IGNORECASE,
+)
 
 # ZapfDingbats marker used by ReportLab for missing '₹' glyph.
 _RUPEE_DINGBAT_FONT = "zapfdingbats"
@@ -75,9 +115,8 @@ def find_malformed_currency(text: str) -> list[str]:
         num_part = re.sub(r"^₹\s*", "", raw)
         groups = num_part.split(",")
         # Valid Indian/Western grouping ends with a 3-digit final group (e.g. 1,000 or 1,00,000).
-        if len(groups[-1]) != 3 or any(len(g) not in (2, 3) for g in groups[1:-1]):
-            if raw not in found:
-                found.append(raw)
+        if (len(groups[-1]) != 3 or any(len(g) not in (2, 3) for g in groups[1:-1])) and raw not in found:
+            found.append(raw)
     return found
 
 
@@ -178,9 +217,7 @@ def _join_wrapped_lines(lines: list[str]) -> str:
         if not s:
             continue
         is_bullet = s.startswith(("•", "-", "*"))
-        if not out:
-            out.append(s)
-        elif is_bullet or out[-1].endswith((":", ".", "!", "?", "]")) and len(out[-1]) < 95:
+        if not out or is_bullet or out[-1].endswith((":", ".", "!", "?", "]")) and len(out[-1]) < 95:
             out.append(s)
         else:
             # Hard-wrapped continuation line
@@ -234,7 +271,7 @@ def parse_pdf(pdf_path: Path) -> tuple[DocumentMeta, list[ParsedBlock]]:
         if not joined.strip() or not current_sec_num:
             active_faq_id = None
             return
-        codes = sorted(set(_CLAUSE_CODE_RE.findall(joined)))
+        codes = sorted(set(REAL_CODE_RE.findall(joined)))
         malformed = find_malformed_currency(joined)
         btype: BlockType = "faq" if active_faq_id else current_block_type
         blocks.append(
@@ -403,9 +440,39 @@ def parse_pdf(pdf_path: Path) -> tuple[DocumentMeta, list[ParsedBlock]]:
                 row_sentences = [format_table_row(tbl.headers, r) for r in tbl.rows]
                 row_sentences = [s for s in row_sentences if s]
                 tbl_text = "\n".join(row_sentences)
-                codes = sorted(set(_CLAUSE_CODE_RE.findall(tbl_text)))
+                codes = sorted(set(REAL_CODE_RE.findall(tbl_text)))
                 malformed = find_malformed_currency(tbl_text)
-                if row_sentences:
+                if not row_sentences:
+                    continue
+
+                # Merge true mid-table page splits into the immediately preceding table block
+                # (same section, consecutive page, matching headers) so one logical table
+                # stays a single chunk unless it exceeds the token budget during chunking.
+                can_merge = (
+                    tbl.continued_from_prev_page
+                    and blocks
+                    and blocks[-1].block_type == "table"
+                    and blocks[-1].section_number == sec_num
+                    and blocks[-1].page_end == page_num - 1
+                    and blocks[-1].table_headers == tbl.headers
+                )
+                if can_merge:
+                    prev_blk = blocks[-1]
+                    merged_rows = prev_blk.table_rows + tbl.rows
+                    merged_text = prev_blk.text + "\n" + tbl_text
+                    merged_codes = sorted(set(prev_blk.clause_codes) | set(codes))
+                    merged_malformed = list(dict.fromkeys(prev_blk.malformed_values + malformed))
+                    blocks[-1] = prev_blk.model_copy(
+                        update={
+                            "page_end": page_num,
+                            "text": merged_text,
+                            "table_rows": merged_rows,
+                            "clause_codes": merged_codes,
+                            "malformed_values": merged_malformed,
+                            "table_continued_from_prev_page": True,
+                        }
+                    )
+                else:
                     blocks.append(
                         ParsedBlock(
                             doc_meta=doc_meta,

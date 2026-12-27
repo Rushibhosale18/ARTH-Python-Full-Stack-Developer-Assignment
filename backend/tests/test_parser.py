@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-from app.config import settings
-from app.ingestion.chunker import chunk_blocks
-from app.ingestion.dedup import deduplicate_chunks
 from app.ingestion.pdf_parser import (
     find_malformed_currency,
-    parse_pdf,
     spans_to_text,
     strip_leaked_markdown,
 )
+from app.schemas import Chunk, DocumentMeta, ParsedBlock
 
 
 def test_spans_to_text_restores_rupee_from_zapfdingbats_font() -> None:
@@ -53,7 +50,10 @@ def test_find_malformed_currency_flags_without_repair() -> None:
     assert find_malformed_currency("Valid ₹1,000 and ₹1,00,000 and ₹1L and ₹50,00,000") == []
 
 
-def test_no_chunk_uses_missing_toc_section_or_leaks_toc() -> None:
+def test_no_chunk_uses_missing_toc_section_or_leaks_toc(
+    parsed_corpus: dict[str, tuple[DocumentMeta, list[ParsedBlock]]],
+    post_dedup_chunks: dict[str, list[Chunk]],
+) -> None:
     missing_by_doc = {
         "sample_1.pdf": {"21"},
         "sample_2.pdf": {"22"},
@@ -62,8 +62,8 @@ def test_no_chunk_uses_missing_toc_section_or_leaks_toc() -> None:
         "sample_6.pdf": {"21", "22"},
     }
     for name, missing in missing_by_doc.items():
-        doc_meta, blocks = parse_pdf(settings.data_dir / name)
-        chunks = deduplicate_chunks(chunk_blocks(blocks))
+        doc_meta, _ = parsed_corpus[name]
+        chunks = post_dedup_chunks[name]
         assert not (set(doc_meta.body_sections) & missing), f"{name} body_sections leaked missing TOC section"
         for ch in chunks:
             assert ch.section_number not in missing, f"{ch.chunk_id} used missing section {ch.section_number}"
@@ -71,24 +71,24 @@ def test_no_chunk_uses_missing_toc_section_or_leaks_toc() -> None:
             assert "**" not in ch.text and "`" not in ch.text, f"{ch.chunk_id} leaked markdown"
 
 
-def test_malformed_source_values_preserved_verbatim() -> None:
-    _, b4 = parse_pdf(settings.data_dir / "sample_4.pdf")
-    c4 = deduplicate_chunks(chunk_blocks(b4))
+def test_malformed_source_values_preserved_verbatim(
+    post_dedup_chunks: dict[str, list[Chunk]],
+) -> None:
+    c4 = post_dedup_chunks["sample_4.pdf"]
     assert any("₹5,00,0" in c.text and "₹5,00,0" in c.malformed_values for c in c4)
 
-    _, b5 = parse_pdf(settings.data_dir / "sample_5.pdf")
-    c5 = deduplicate_chunks(chunk_blocks(b5))
+    c5 = post_dedup_chunks["sample_5.pdf"]
     assert any("₹1,00,0" in c.text and "₹1,00,0" in c.malformed_values for c in c5)
 
 
-def test_extended_protocol_annexures_separated_from_q100() -> None:
-    _, b1 = parse_pdf(settings.data_dir / "sample_1.pdf")
-    c1 = deduplicate_chunks(chunk_blocks(b1))
+def test_extended_protocol_annexures_separated_from_q100(
+    post_dedup_chunks: dict[str, list[Chunk]],
+) -> None:
+    c1 = post_dedup_chunks["sample_1.pdf"]
     assert any(c.section_number == "FDW-EXT-001" and c.block_type == "ops" for c in c1)
     assert all("FDW-EXT-001" not in c.text for c in c1 if c.block_type == "faq")
 
-    _, b6 = parse_pdf(settings.data_dir / "sample_6.pdf")
-    c6 = deduplicate_chunks(chunk_blocks(b6))
+    c6 = post_dedup_chunks["sample_6.pdf"]
     ext6 = [c for c in c6 if c.section_number.startswith("KYC-EXT-")]
     assert len(ext6) == 1
     assert ext6[0].duplicate_count == 3

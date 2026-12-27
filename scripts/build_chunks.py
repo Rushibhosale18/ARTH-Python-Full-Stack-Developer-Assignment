@@ -16,11 +16,11 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "backend"))
 
-from app.config import settings  # noqa: E402
-from app.ingestion.chunker import build_baseline_chunks, chunk_blocks, load_tokenizer  # noqa: E402
-from app.ingestion.dedup import deduplicate_chunks  # noqa: E402
-from app.ingestion.pdf_parser import parse_pdf  # noqa: E402
-from app.schemas import Chunk  # noqa: E402
+from app.config import settings
+from app.ingestion.chunker import build_baseline_chunks, chunk_blocks, load_tokenizer
+from app.ingestion.dedup import deduplicate_chunks
+from app.ingestion.pdf_parser import parse_pdf
+from app.schemas import Chunk
 
 
 def write_jsonl(path: Path, chunks: list[Chunk]) -> None:
@@ -34,7 +34,7 @@ def percentile(vals: list[int], q: float) -> int:
     if not vals:
         return 0
     s = sorted(vals)
-    idx = min(len(s) - 1, max(0, int(round(q * (len(s) - 1)))))
+    idx = min(len(s) - 1, max(0, round(q * (len(s) - 1))))
     return s[idx]
 
 
@@ -107,7 +107,7 @@ def main() -> None:
     malformed_chunks = [(c.chunk_id, c.document, c.section_number, c.malformed_values, c.duplicate_count) for c in all_post if c.malformed_values]
     continued_chunks = [(c.chunk_id, c.document, c.section_number, c.page_start) for c in all_post if c.table_continued_from_prev_page]
     rupee_count = sum(c.text.count("₹") for c in all_post)
-    print(f"\nQUALITY CHECKS:")
+    print("\nQUALITY CHECKS:")
     print(f"  Chunks with missing/TOC-only section: {len(bad_sec)} {bad_sec[:5]}")
     print(f"  Chunks with leaked '**' or '`':       {len(md_leaks)}")
     print(f"  Total '₹' symbols in post-dedup text: {rupee_count}")

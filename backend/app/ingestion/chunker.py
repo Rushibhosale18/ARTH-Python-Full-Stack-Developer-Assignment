@@ -23,34 +23,42 @@ from app.schemas import Chunk, DocumentMeta, ParsedBlock
 
 @functools.lru_cache(maxsize=1)
 def load_tokenizer() -> tuple[object | None, str]:
-    """Load BGE tokenizer if cached locally, else identical BERT uncased WordPiece tokenizer.
+    """Load BGE tokenizer from local fastembed/HF cache, else BERT WordPiece fallback.
 
     Supports both tokenizers 0.x (`tok.encode`) and 1.0+ (`tok.compile().encode`),
     with padding and truncation disabled so true token counts above 128/512 are measured.
     """
+    import tempfile
+
     hf_hub = Path.home() / ".cache" / "huggingface" / "hub"
+    fastembed_cache = Path(tempfile.gettempdir()) / "fastembed_cache"
     candidates = [
-        ("BAAI/bge-small-en-v1.5", hf_hub / "models--BAAI--bge-small-en-v1.5"),
+        ("BAAI/bge-small-en-v1.5 (fastembed cache)", fastembed_cache, "*bge-small-en-v1.5*"),
+        ("BAAI/bge-small-en-v1.5 (hf cache)", hf_hub / "models--BAAI--bge-small-en-v1.5", "*"),
         (
             "sentence-transformers/all-MiniLM-L6-v2 (same bert-base-uncased WordPiece vocab)",
             hf_hub / "models--sentence-transformers--all-MiniLM-L6-v2",
+            "*",
         ),
     ]
-    for label, model_dir in candidates:
-        if model_dir.exists():
-            tok_files = sorted(model_dir.rglob("tokenizer.json"))
-            if tok_files:
-                tok = Tokenizer.from_file(str(tok_files[-1]))
-                if hasattr(tok, "no_padding"):
-                    tok.no_padding()
-                elif hasattr(tok, "padding"):
-                    tok.padding = None
-                if hasattr(tok, "no_truncation"):
-                    tok.no_truncation()
-                elif hasattr(tok, "truncation"):
-                    tok.truncation = None
-                compiled = tok.compile() if hasattr(tok, "compile") and not hasattr(tok, "encode") else tok
-                return compiled, label
+    for label, root, glob_pat in candidates:
+        if not root.exists():
+            continue
+        tok_files = sorted(
+            p for p in root.rglob("tokenizer.json") if glob_pat == "*" or glob_pat.strip("*") in str(p).lower()
+        )
+        if tok_files:
+            tok = Tokenizer.from_file(str(tok_files[-1]))
+            if hasattr(tok, "no_padding"):
+                tok.no_padding()
+            elif hasattr(tok, "padding"):
+                tok.padding = None
+            if hasattr(tok, "no_truncation"):
+                tok.no_truncation()
+            elif hasattr(tok, "truncation"):
+                tok.truncation = None
+            compiled = tok.compile() if hasattr(tok, "compile") and not hasattr(tok, "encode") else tok
+            return compiled, label
     return None, "fallback-char-word-estimate"
 
 
@@ -125,9 +133,16 @@ def chunk_blocks(
         doc_stem = Path(doc_meta.file_name).stem
         prefix_header = f"{doc_meta.title} > Section {blk.section_number}: {blk.section_title}"
 
-        # Keep table continuation provenance explicit for citation clarity.
+        # Merged page-split tables stay one logical chunk unless over the token budget.
+        # Add a header note only when a continuation table was NOT merged (e.g. its
+        # preceding section ended cleanly on the previous page without a table block).
         lines = blk.text.splitlines()
-        if blk.block_type == "table" and blk.table_continued_from_prev_page and lines:
+        if (
+            blk.block_type == "table"
+            and blk.table_continued_from_prev_page
+            and blk.page_start == blk.page_end
+            and lines
+        ):
             header_note = f"[Table continued from previous page — columns: {', '.join(blk.table_headers)}]"
             piece_texts = _split_long_lines(lines, f"{prefix_header}\n{header_note}", budget)
             piece_texts = [f"{header_note}\n{p}" for p in piece_texts]

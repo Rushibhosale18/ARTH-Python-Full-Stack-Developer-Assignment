@@ -1,17 +1,16 @@
-"""Unit tests for structure-aware chunking, token limit, and naive baseline."""
+"""Unit tests for structure-aware chunking, BGE token limit, and naive baseline."""
 
 from __future__ import annotations
 
 from app.config import settings
-from app.ingestion.chunker import build_baseline_chunks, chunk_blocks
-from app.ingestion.dedup import deduplicate_chunks
-from app.ingestion.pdf_parser import parse_pdf
+from app.ingestion.chunker import build_baseline_chunks
+from app.schemas import Chunk, DocumentMeta, ParsedBlock
 
 
-def test_all_structured_chunks_within_512_tokens_and_prefixed() -> None:
-    for pdf in sorted(settings.data_dir.glob("sample_*.pdf")):
-        _, blocks = parse_pdf(pdf)
-        chunks = deduplicate_chunks(chunk_blocks(blocks))
+def test_all_structured_chunks_within_512_tokens_and_prefixed(
+    post_dedup_chunks: dict[str, list[Chunk]],
+) -> None:
+    for chunks in post_dedup_chunks.values():
         for ch in chunks:
             assert ch.token_count <= settings.max_chunk_tokens, (
                 f"{ch.chunk_id} exceeded 512 tokens: {ch.token_count}"
@@ -22,9 +21,10 @@ def test_all_structured_chunks_within_512_tokens_and_prefixed() -> None:
             )
 
 
-def test_loan_foreclosure_chunk_reports_section_6_2_not_4_2() -> None:
-    _, blocks = parse_pdf(settings.data_dir / "sample_5.pdf")
-    chunks = deduplicate_chunks(chunk_blocks(blocks))
+def test_loan_foreclosure_chunk_reports_section_6_2_not_4_2(
+    post_dedup_chunks: dict[str, list[Chunk]],
+) -> None:
+    chunks = post_dedup_chunks["sample_5.pdf"]
     fc = [
         c
         for c in chunks
@@ -36,13 +36,14 @@ def test_loan_foreclosure_chunk_reports_section_6_2_not_4_2() -> None:
     assert "initial 6 months" in fc[0].text
 
 
-def test_baseline_chunker_fixed_700_chars_with_100_overlap() -> None:
+def test_baseline_chunker_fixed_700_chars_with_100_overlap(
+    parsed_corpus: dict[str, tuple[DocumentMeta, list[ParsedBlock]]],
+) -> None:
     pdf = settings.data_dir / "sample_1.pdf"
-    doc_meta, _ = parse_pdf(pdf)
+    doc_meta, _ = parsed_corpus["sample_1.pdf"]
     base = build_baseline_chunks(pdf, doc_meta, chunk_chars=700, overlap=100)
     assert len(base) > 50
     for ch in base:
         assert ch.strategy == "baseline"
         assert len(ch.text) <= 700
-    # Consecutive windows overlap cleanly on interior text.
     assert base[0].text[-80:] in base[1].text

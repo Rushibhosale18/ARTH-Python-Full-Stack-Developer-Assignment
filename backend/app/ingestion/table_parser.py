@@ -15,7 +15,7 @@ import fitz  # PyMuPDF
 # Prefix patterns that indicate a row is a data row rather than a column header.
 _CODE_PREFIX_RE = re.compile(r"^[A-Z]{2,}-[A-Z0-9]+-\d+")
 _CURRENCY_START_RE = re.compile(r"^₹\s*\d")
-_RANGE_OR_DATE_START_RE = re.compile(r"^(?:\d+\s*(?:days?|months?|years?)|T\s*\+|Above\s+₹|Up\s+to\s+₹)", re.I)
+_RANGE_OR_DATE_START_RE = re.compile(r"^(?:\d+\s*(?:days?|months?|years?)|T\s*\+|Above\s+₹|Up\s+to\s+₹)", re.IGNORECASE)
 
 
 @dataclass
@@ -54,9 +54,7 @@ def _looks_like_data_row(row: list[str], prev_headers: list[str]) -> bool:
         return True
     if _RANGE_OR_DATE_START_RE.match(first):
         return True
-    if re.search(r"(?:Free|GST|Extra|p\.a\.|per\s+month|per\s+day|U\d{2}|T\s*\+\s*\d)", joined, re.I):
-        return True
-    return False
+    return bool(re.search(r"(?:Free|GST|Extra|p\.a\.|per\s+month|per\s+day|U\d{2}|T\s*\+\s*\d)", joined, re.IGNORECASE))
 
 
 def _extract_cell_text(
