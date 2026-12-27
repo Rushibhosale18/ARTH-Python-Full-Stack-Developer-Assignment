@@ -15,6 +15,7 @@ venv/
 # Node / frontend
 node_modules/
 frontend/dist/
+*.tsbuildinfo
 
 # Generated / local artifacts
 *.log
