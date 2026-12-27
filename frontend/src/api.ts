@@ -1,4 +1,4 @@
-import type { ChatResponse, EvalPayload, Suggestion } from "./types";
+import type { ChatResponse, EvalPayload, HealthStatus, Suggestion } from "./types";
 
 async function parseError(res: Response): Promise<string> {
   try {
@@ -7,6 +7,12 @@ async function parseError(res: Response): Promise<string> {
   } catch {
     return `Request failed (HTTP ${res.status})`;
   }
+}
+
+export async function fetchHealth(): Promise<HealthStatus> {
+  const res = await fetch("/api/health");
+  if (!res.ok) throw new Error(await parseError(res));
+  return res.json();
 }
 
 export async function sendChat(question: string, conversationId: string): Promise<ChatResponse> {
