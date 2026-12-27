@@ -109,6 +109,8 @@ class GeminiClient:
         cache_dir: Path | None = None,
         min_interval_s: float = 4.2,
         thinking_budget: int | None = 0,
+        max_transient_retries: int = 2,
+        backoff_base_s: float = 1.5,
     ) -> None:
         from google import genai
 
@@ -119,6 +121,8 @@ class GeminiClient:
         self._cache_dir = cache_dir
         self._min_interval_s = max(0.0, min_interval_s)
         self._thinking_budget = thinking_budget
+        self._max_transient_retries = max(0, max_transient_retries)
+        self._backoff_base_s = max(0.0, backoff_base_s)
         self._lock = threading.Lock()
         self._last_call_ts = 0.0
         if self._cache_dir is not None:
@@ -177,7 +181,6 @@ class GeminiClient:
                 cached=True,
             )
 
-        self._throttle()
         cfg_kwargs: dict[str, object] = {
             "temperature": temperature,
             "system_instruction": system_prompt or None,
@@ -186,17 +189,42 @@ class GeminiClient:
         if self._thinking_budget is not None and "2.5" in self.model_name:
             cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=self._thinking_budget)
         cfg = types.GenerateContentConfig(**cfg_kwargs)
-        try:
-            resp = self._client.models.generate_content(
-                model=self.model_name,
-                contents=prompt,
-                config=cfg,
-            )
-        except Exception as exc:
-            msg = str(exc)
-            if "429" in msg or "RESOURCE_EXHAUSTED" in msg.upper() or "QUOTA" in msg.upper():
-                raise RateLimitError(f"Gemini rate limit / quota exceeded: {msg[:240]}") from exc
-            raise LLMError(f"Gemini call failed: {msg[:240]}") from exc
+        resp = None
+        last_exc: Exception | None = None
+        last_is_rate_limit = False
+        for attempt in range(self._max_transient_retries + 1):
+            self._throttle()
+            try:
+                resp = self._client.models.generate_content(
+                    model=self.model_name,
+                    contents=prompt,
+                    config=cfg,
+                )
+                break
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc)
+                msg_u = msg.upper()
+                is_rate = "429" in msg or "RESOURCE_EXHAUSTED" in msg_u or "QUOTA" in msg_u
+                is_transient = (
+                    is_rate
+                    or "503" in msg
+                    or "UNAVAILABLE" in msg_u
+                    or "DEADLINE_EXCEEDED" in msg_u
+                    or "CONNECTION" in msg_u
+                )
+                last_is_rate_limit = is_rate
+                if is_transient and attempt < self._max_transient_retries:
+                    delay = self._backoff_base_s * (2**attempt)
+                    if delay > 0:
+                        time.sleep(delay)
+                    continue
+                if is_rate:
+                    raise RateLimitError(f"Gemini rate limit / quota exceeded: {msg[:240]}") from exc
+                raise LLMError(f"Gemini call failed: {msg[:240]}") from exc
+        if resp is None:
+            err_cls = RateLimitError if last_is_rate_limit else LLMError
+            raise err_cls(f"Gemini call failed after retries: {last_exc}")
 
         text = resp.text or ""
         usage = getattr(resp, "usage_metadata", None)

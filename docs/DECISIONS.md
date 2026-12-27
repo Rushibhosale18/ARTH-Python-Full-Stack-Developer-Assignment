@@ -89,5 +89,12 @@ Each entry records what was chosen, alternatives considered, why, and the measur
   - **`dev` (35 Qs, after root-cause fixes):** `answer_correctness = 0.815`, `status_accuracy = 0.886`, `groundedness = 0.943`, `citation_all_accuracy = 0.943`, `abstention_accuracy = 1.000`, `false_abstention_rate = 0.111` (2 transient API fallbacks + 1 known retrieval miss `Q34`), `p50 = 4,589 ms`, `avg_tokens = 2,727`.
   - **`test_v2` (18 unseen Qs, run ONCE unchanged):** `answer_correctness = 0.833`, `status_accuracy = 0.889`, `groundedness = 0.944`, `citation_hit_accuracy = 0.944`, `citation_all_accuracy = 0.889`, **`abstention_accuracy = 1.000` (`6/6`), `false_abstention_rate = 0.000` (`0/12`)**, `p50 = 4,915 ms`, `p95 = 7,183 ms`, `avg_tokens = 2,816`.
 
+### Phase 3 Post-Holdout Hardening (applied on `dev` only; `test_v2` NOT re-run)
+- Switched `LLM_MODEL` explicitly to **`gemini-3.5-flash-lite`** (`gemini-2.5-flash` was deprecated Dec 1, 2026 and auto-rerouted to `3.5-flash-lite`).
+- Added short exponential backoff (`max_transient_retries = 2`, base `1.5s`) on `503`/`429`/transient errors before falling back.
+- Added general **product/tier isolation** and **exact table-row matching** rules to `SYSTEM_PROMPT` (preventing Luxe-vs-Metal mix-ups like `Q78` and adjacent-row SLA confusion like `Q07`).
+- Re-ran **`dev` only**: `answer_correctness` `22/27 → 24/27 (0.889)`, `status_accuracy` `31/35 → 33/35 (0.943)`, `groundedness` `33/35 → 35/35 (1.000)`, `citation_all` `33/35 → 34/35 (0.971)`, `fallbacks` `2 → 0`, `retries` `1 → 0`. **`test_v2` (`10/12`) remains untouched and labeled as measured before these fixes.**
+
+
 
 

@@ -1,24 +1,24 @@
 {
   "summary": {
     "split": "dev",
-    "model": "gemini-2.5-flash",
+    "model": "gemini-3.5-flash-lite",
     "total_questions": 35,
     "n_answerable": 27,
     "n_unanswerable": 8,
-    "answer_correctness": 0.8148,
-    "status_accuracy": 0.8857,
-    "groundedness_deterministic": 0.9429,
-    "citation_hit_accuracy": 0.9429,
-    "citation_all_accuracy": 0.9429,
+    "answer_correctness": 0.8889,
+    "status_accuracy": 0.9429,
+    "groundedness_deterministic": 1.0,
+    "citation_hit_accuracy": 0.9714,
+    "citation_all_accuracy": 0.9714,
     "abstention_accuracy": 1.0,
-    "false_abstention_rate": 0.1111,
-    "fallback_count": 2,
-    "retry_count": 1,
-    "latency_p50_ms": 4589.2,
-    "latency_p95_ms": 6403.3,
-    "avg_tokens_per_q": 2727.2,
-    "total_tokens": 95453,
-    "wall_s": 146.1
+    "false_abstention_rate": 0.037,
+    "fallback_count": 0,
+    "retry_count": 0,
+    "latency_p50_ms": 5198.0,
+    "latency_p95_ms": 9808.5,
+    "avg_tokens_per_q": 2939.8,
+    "total_tokens": 102892,
+    "wall_s": 186.2
   },
   "records": [
     {
@@ -36,8 +36,7 @@
       "status_ok": true,
       "answer": "The minimum deposit amount for a digital Fixed Deposit is ₹1,000 per booking.",
       "citations": [
-        "sample_1_s1_policy_001(sample_1.pdf:s1:policy)",
-        "sample_1_s6_table_001(sample_1.pdf:s6:table)"
+        "sample_1_s1_policy_001(sample_1.pdf:s1:policy)"
       ],
       "cite_hit": true,
       "cite_all": true,
@@ -54,15 +53,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.09,
-        "retrieve_ms": 126.21,
-        "generate_ms": 1776.6,
-        "verify_ms": 1.81,
-        "total_ms": 1905.28
+        "rewrite_ms": 0.19,
+        "retrieve_ms": 162.76,
+        "generate_ms": 2568.88,
+        "verify_ms": 0.57,
+        "total_ms": 2733.24
       },
       "tokens": {
-        "input_tokens": 2698,
-        "output_tokens": 60
+        "input_tokens": 2821,
+        "output_tokens": 46
       }
     },
     {
@@ -78,7 +77,7 @@
         "not_offered"
       ],
       "status_ok": true,
-      "answer": "FinBase explicitly does NOT offer cryptocurrency trading, Bitcoin wallets, or virtual digital asset exchange facilities.",
+      "answer": "No. FinBase explicitly does NOT offer cryptocurrency trading, Bitcoin wallets, or virtual digital asset exchange services.",
       "citations": [
         "sample_1_s22_policy_001(sample_1.pdf:s22:policy)",
         "sample_1_s23_faq_006(sample_1.pdf:s23:faq)"
@@ -98,15 +97,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.04,
-        "retrieve_ms": 24.74,
-        "generate_ms": 3867.8,
-        "verify_ms": 0.1,
-        "total_ms": 3893.0
+        "rewrite_ms": 0.02,
+        "retrieve_ms": 52.99,
+        "generate_ms": 3104.63,
+        "verify_ms": 0.11,
+        "total_ms": 3158.15
       },
       "tokens": {
-        "input_tokens": 2915,
-        "output_tokens": 65
+        "input_tokens": 3038,
+        "output_tokens": 84
       }
     },
     {
@@ -117,17 +116,66 @@
       "did_rewrite": false,
       "is_answerable": true,
       "expected_answer": "T+2 business days; Section 21 lists regulatory SLA T+1 for P2P (T+5 for P2M/ATM/POS)",
-      "status": "conflict",
+      "status": "answered",
       "expected_statuses": [
         "conflict"
       ],
-      "status_ok": true,
-      "answer": "There is a conflict between the prose policy and the master SLA compensation matrix regarding failed UPI payment refund turnaround times. The prose section states that failed transactions must be automatically reversed and credited back within T+2 business days (sample_2_s2_policy_001), and FAQs confirm auto-credit within T+2 business days (sample_2_s23_faq_001, sample_2_s23_faq_008). However, the Master Auto-Reversal SLA and Compensation Matrix lists the regulatory SLA as T+1 Day and FinBase Standard SLA as T+2 Business Days for P2P UPI Failed Debit, with customer compensation of ₹100 per day beyond T+2 (sample_2_s21_table_001).",
+      "status_ok": false,
+      "answer": "Failed UPI transactions where money was debited are automatically reversed and credited back to your account within T+2 business days (where T is the transaction date) under RBI and NPCI Harmonization of TAT guidelines. If the reversal takes longer than T+2 business days, FinBase compensates you ₹100 per calendar day of delay from the expiry of the T+2 window until the exact credit date, deposited directly into your account without requiring any manual claim submission.",
       "citations": [
         "sample_2_s2_policy_001(sample_2.pdf:s2:policy)",
         "sample_2_s21_table_001(sample_2.pdf:s21:table)",
-        "sample_2_s23_faq_001(sample_2.pdf:s23:faq)",
-        "sample_2_s23_faq_008(sample_2.pdf:s23:faq)"
+        "sample_2_s23_faq_001(sample_2.pdf:s23:faq)"
+      ],
+      "cite_hit": true,
+      "cite_all": true,
+      "ev_ok": false,
+      "missing_evidence": [
+        [
+          "t + 1",
+          "t+1"
+        ]
+      ],
+      "forbidden_hits": [],
+      "malformed_ack": true,
+      "grounded": true,
+      "correct": false,
+      "abstained": false,
+      "fallback_used": false,
+      "gate_passed": true,
+      "retrieval_relevance": 0.8209,
+      "retries": 0,
+      "verification_errors": [],
+      "latencies": {
+        "rewrite_ms": 0.06,
+        "retrieve_ms": 84.41,
+        "generate_ms": 5880.0,
+        "verify_ms": 1.37,
+        "total_ms": 5966.28
+      },
+      "tokens": {
+        "input_tokens": 3162,
+        "output_tokens": 151
+      }
+    },
+    {
+      "id": "Q07",
+      "type": "numerical",
+      "question": "How much compensation do I get for a delayed reversal of a P2P UPI debit?",
+      "rewritten_query": "How much compensation do I get for a delayed reversal of a P2P UPI debit?",
+      "did_rewrite": false,
+      "is_answerable": true,
+      "expected_answer": "₹100 per day beyond T+2",
+      "status": "answered",
+      "expected_statuses": [
+        "answered"
+      ],
+      "status_ok": true,
+      "answer": "If the auto-reversal of a failed P2P UPI debit exceeds T+2 business days, FinBase compensates you ₹100 per calendar day of delay directly into your account.",
+      "citations": [
+        "sample_2_s21_table_001(sample_2.pdf:s21:table)",
+        "sample_2_s2_policy_001(sample_2.pdf:s2:policy)",
+        "sample_2_s23_faq_002(sample_2.pdf:s23:faq)"
       ],
       "cite_hit": true,
       "cite_all": true,
@@ -140,63 +188,19 @@
       "abstained": false,
       "fallback_used": false,
       "gate_passed": true,
-      "retrieval_relevance": 0.8209,
-      "retries": 0,
-      "verification_errors": [],
-      "latencies": {
-        "rewrite_ms": 0.06,
-        "retrieve_ms": 24.81,
-        "generate_ms": 5677.07,
-        "verify_ms": 0.69,
-        "total_ms": 5702.94
-      },
-      "tokens": {
-        "input_tokens": 3039,
-        "output_tokens": 239
-      }
-    },
-    {
-      "id": "Q07",
-      "type": "numerical",
-      "question": "How much compensation do I get for a delayed reversal of a P2P UPI debit?",
-      "rewritten_query": "How much compensation do I get for a delayed reversal of a P2P UPI debit?",
-      "did_rewrite": false,
-      "is_answerable": true,
-      "expected_answer": "₹100 per day beyond T+2",
-      "status": "conflict",
-      "expected_statuses": [
-        "answered"
-      ],
-      "status_ok": false,
-      "answer": "There is a conflict in the retrieved documents regarding the compensation and turnaround time for a delayed reversal of a P2P UPI debit. According to the Master Auto-Reversal SLA and Compensation Matrix (Section 21 table), P2P UPI Failed Debit has a Regulatory SLA of T + 1 Day, a FinBase Standard SLA of T + 2 Business Days, and a customer compensation of ₹100 per day beyond T+2. However, Section 21 also lists a separate entry where customer compensation for a delayed reversal is ₹100 per day beyond T+1. Furthermore, Section 2 states that failed transactions must be automatically reversed within T+2 business days and compensates ₹100 per calendar day of delay beyond the expiry of the T+2 window.",
-      "citations": [
-        "sample_2_s21_table_001(sample_2.pdf:s21:table)",
-        "sample_2_s2_policy_001(sample_2.pdf:s2:policy)"
-      ],
-      "cite_hit": true,
-      "cite_all": true,
-      "ev_ok": true,
-      "missing_evidence": [],
-      "forbidden_hits": [],
-      "malformed_ack": true,
-      "grounded": true,
-      "correct": false,
-      "abstained": false,
-      "fallback_used": false,
-      "gate_passed": true,
       "retrieval_relevance": 0.8271,
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.06,
-        "retrieve_ms": 30.09,
-        "generate_ms": 3255.03,
-        "verify_ms": 0.72,
-        "total_ms": 3286.23
+        "rewrite_ms": 0.07,
+        "retrieve_ms": 51.81,
+        "generate_ms": 4508.16,
+        "verify_ms": 2.06,
+        "total_ms": 4562.56
       },
       "tokens": {
-        "input_tokens": 3277,
-        "output_tokens": 203
+        "input_tokens": 3400,
+        "output_tokens": 101
       }
     },
     {
@@ -212,7 +216,7 @@
         "conflict"
       ],
       "status_ok": true,
-      "answer": "There is a conflict between the policy/table documents and the FAQ document regarding the annual fee waiver condition for the FinBase Luxe card. According to Section 1.2 and Section 21, the annual fee for subsequent years is 100% waived if the total annual card spend exceeds ₹1,20,000 in the preceding membership year [sample_3_s1.2_policy_001, sample_3_s21_table_001]. However, according to Section 23 FAQ Q002, the fee is 100% waived if your total annual spends exceed ₹1,20,000 in the previous calendar year [sample_3_s23_faq_002].",
+      "answer": "There is a conflict in the retrieved documents regarding the waiver condition for the FinBase Luxe card annual fee. According to Section 1.2 policy and Section 21 table, the annual fee is waived if total annual card spend exceeds ₹1,20,000 in the preceding membership year. However, Section 23 FAQ (Q002) states that it is 100% waived if total annual spends exceed ₹1,20,000 in the previous calendar year.",
       "citations": [
         "sample_3_s1.2_policy_001(sample_3.pdf:s1.2:policy)",
         "sample_3_s21_table_001(sample_3.pdf:s21:table)",
@@ -233,15 +237,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.05,
-        "retrieve_ms": 24.56,
-        "generate_ms": 6305.24,
-        "verify_ms": 1.73,
-        "total_ms": 6332.06
+        "rewrite_ms": 0.06,
+        "retrieve_ms": 21.76,
+        "generate_ms": 3232.29,
+        "verify_ms": 1.51,
+        "total_ms": 3256.03
       },
       "tokens": {
-        "input_tokens": 3650,
-        "output_tokens": 222
+        "input_tokens": 3773,
+        "output_tokens": 183
       }
     },
     {
@@ -276,15 +280,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.03,
-        "retrieve_ms": 22.27,
-        "generate_ms": 2530.19,
-        "verify_ms": 0.96,
-        "total_ms": 2553.76
+        "rewrite_ms": 0.02,
+        "retrieve_ms": 24.57,
+        "generate_ms": 5344.62,
+        "verify_ms": 0.7,
+        "total_ms": 5370.29
       },
       "tokens": {
-        "input_tokens": 3073,
-        "output_tokens": 50
+        "input_tokens": 3196,
+        "output_tokens": 65
       }
     },
     {
@@ -300,7 +304,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "Yes, the FinBase Digital Savings Account operates on a 100% zero-balance structure with no Minimum Average Balance (MAB) requirement and zero penalty fees or account maintenance charges for maintaining a low or zero balance.",
+      "answer": "Yes, the FinBase Digital Savings Account operates on a 100% zero-balance structure. There is no Minimum Average Balance (MAB) requirement, and customers face zero penalty fees or account maintenance charges for maintaining a low or zero balance.",
       "citations": [
         "sample_4_s1_policy_001(sample_4.pdf:s1:policy)",
         "sample_4_s21_table_001(sample_4.pdf:s21:table)",
@@ -321,15 +325,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.05,
-        "retrieve_ms": 25.9,
-        "generate_ms": 4617.23,
-        "verify_ms": 1.07,
-        "total_ms": 4644.62
+        "rewrite_ms": 0.02,
+        "retrieve_ms": 20.03,
+        "generate_ms": 4105.92,
+        "verify_ms": 1.21,
+        "total_ms": 4127.41
       },
       "tokens": {
-        "input_tokens": 2759,
-        "output_tokens": 122
+        "input_tokens": 2882,
+        "output_tokens": 127
       }
     },
     {
@@ -345,7 +349,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "Customers receive 5 free cash withdrawals per calendar month at partner ATMs. Subsequent ATM cash withdrawals beyond the free allowance incur a fee of ₹21 + 18% GST (or ₹21 + GST) per transaction.",
+      "answer": "Customers receive 5 free cash withdrawals per month at partner ATMs. Subsequent ATM cash withdrawals beyond the free allowance incur a fee of ₹21 + 18% GST (or ₹21 + GST) per transaction.",
       "citations": [
         "sample_4_s3_policy_001(sample_4.pdf:s3:policy)",
         "sample_4_s21_table_001(sample_4.pdf:s21:table)",
@@ -366,15 +370,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.1,
-        "retrieve_ms": 28.39,
-        "generate_ms": 4608.21,
-        "verify_ms": 2.08,
-        "total_ms": 4639.68
+        "rewrite_ms": 0.05,
+        "retrieve_ms": 23.93,
+        "generate_ms": 3650.01,
+        "verify_ms": 1.07,
+        "total_ms": 3675.51
       },
       "tokens": {
-        "input_tokens": 3014,
-        "output_tokens": 122
+        "input_tokens": 3137,
+        "output_tokens": 121
       }
     },
     {
@@ -390,7 +394,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "If you close your personal loan in 18 months (prior to completing 24 months), the applicable foreclosure charge is 3% of the outstanding principal balance plus 18% GST.",
+      "answer": "The foreclosure charge if you close your personal loan in 18 months (prior to completing 24 months) is 3% of the outstanding principal balance plus 18% GST.",
       "citations": [
         "sample_5_s6.2_policy_001(sample_5.pdf:s6.2:policy)",
         "sample_5_s21_table_001(sample_5.pdf:s21:table)",
@@ -412,14 +416,14 @@
       "verification_errors": [],
       "latencies": {
         "rewrite_ms": 0.04,
-        "retrieve_ms": 24.47,
-        "generate_ms": 4737.55,
-        "verify_ms": 1.97,
-        "total_ms": 4764.32
+        "retrieve_ms": 28.51,
+        "generate_ms": 6545.63,
+        "verify_ms": 1.64,
+        "total_ms": 6576.32
       },
       "tokens": {
-        "input_tokens": 3114,
-        "output_tokens": 118
+        "input_tokens": 3237,
+        "output_tokens": 117
       }
     },
     {
@@ -435,7 +439,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "If the personal loan is foreclosed after completing 24 months (such as after 26 months), the applicable foreclosure charge is reduced to 1.5% of the outstanding principal plus 18% GST.",
+      "answer": "If the personal loan is foreclosed after completing 24 months, the foreclosure charge is reduced to 1.5% of the outstanding principal (plus 18% GST).",
       "citations": [
         "sample_5_s6.2_policy_001(sample_5.pdf:s6.2:policy)",
         "sample_5_s21_table_001(sample_5.pdf:s21:table)",
@@ -456,15 +460,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 8.47,
-        "retrieve_ms": 21.96,
-        "generate_ms": 4639.6,
-        "verify_ms": 1.09,
-        "total_ms": 4671.39
+        "rewrite_ms": 1753.2,
+        "retrieve_ms": 21.2,
+        "generate_ms": 4888.44,
+        "verify_ms": 1.96,
+        "total_ms": 6665.21
       },
       "tokens": {
-        "input_tokens": 3446,
-        "output_tokens": 113
+        "input_tokens": 3569,
+        "output_tokens": 125
       }
     },
     {
@@ -480,7 +484,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "No. Full foreclosure is strictly not permitted within the initial 6 months from the date of loan disbursal under any circumstances.",
+      "answer": "No, full foreclosure is strictly not permitted within the initial 6 months from the date of loan disbursal under any circumstances.",
       "citations": [
         "sample_5_s6.2_policy_001(sample_5.pdf:s6.2:policy)",
         "sample_5_s23_faq_003(sample_5.pdf:s23:faq)"
@@ -500,14 +504,14 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.02,
-        "retrieve_ms": 24.69,
-        "generate_ms": 3648.69,
-        "verify_ms": 0.66,
-        "total_ms": 3674.42
+        "rewrite_ms": 0.05,
+        "retrieve_ms": 21.81,
+        "generate_ms": 4604.69,
+        "verify_ms": 1.09,
+        "total_ms": 4627.93
       },
       "tokens": {
-        "input_tokens": 2757,
+        "input_tokens": 2880,
         "output_tokens": 69
       }
     },
@@ -524,7 +528,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST (closed on national holidays). Prerequisites include an original physical PAN card in hand (laminated original card; screenshots or photocopies are strictly rejected), a blank white sheet of paper and a black or blue pen for live on-camera signature capture, a high-speed internet connection and active smartphone/laptop camera and microphone, and device geolocation (GPS) enabled to verify physical presence within India during the video session.",
+      "answer": "For Video KYC, you need the following prerequisites:\n• Original physical PAN card in hand (laminated original card; screenshots or photocopies are strictly rejected).\n• A blank white sheet of paper and a black or blue pen for live on-camera signature capture.\n• High-speed internet connection and active smartphone/laptop camera and microphone.\n• Device geolocation (GPS) must be enabled to verify physical presence within India during the video session.\n\nVideo KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST (closed on national holidays).",
       "citations": [
         "sample_6_s3_policy_001(sample_6.pdf:s3:policy)",
         "sample_6_s23_faq_002(sample_6.pdf:s23:faq)",
@@ -546,14 +550,14 @@
       "verification_errors": [],
       "latencies": {
         "rewrite_ms": 0.03,
-        "retrieve_ms": 20.89,
-        "generate_ms": 5833.68,
-        "verify_ms": 0.51,
-        "total_ms": 5855.35
+        "retrieve_ms": 23.8,
+        "generate_ms": 9783.46,
+        "verify_ms": 0.99,
+        "total_ms": 9808.54
       },
       "tokens": {
-        "input_tokens": 2870,
-        "output_tokens": 162
+        "input_tokens": 2993,
+        "output_tokens": 181
       }
     },
     {
@@ -569,7 +573,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "Two-Factor Authentication (2FA) is mandatory for transactions above ₹2,000.",
+      "answer": "Two-Factor Authentication (2FA) is mandatory for transactions and outward fund transfers exceeding ₹2,000.",
       "citations": [
         "sample_6_s7_ops_001(sample_6.pdf:s7:ops)",
         "sample_6_s23_faq_010(sample_6.pdf:s23:faq)"
@@ -586,18 +590,18 @@
       "fallback_used": false,
       "gate_passed": true,
       "retrieval_relevance": 0.7725,
-      "retries": 1,
+      "retries": 0,
       "verification_errors": [],
       "latencies": {
         "rewrite_ms": 0.02,
-        "retrieve_ms": 22.64,
-        "generate_ms": 7445.46,
-        "verify_ms": 0.75,
-        "total_ms": 7469.55
+        "retrieve_ms": 23.87,
+        "generate_ms": 3600.5,
+        "verify_ms": 1.14,
+        "total_ms": 3625.8
       },
       "tokens": {
-        "input_tokens": 5733,
-        "output_tokens": 160
+        "input_tokens": 2968,
+        "output_tokens": 71
       }
     },
     {
@@ -613,7 +617,7 @@
         "not_found"
       ],
       "status_ok": true,
-      "answer": "The live gold price is not present in the retrieved documents.",
+      "answer": "I'm sorry, but live gold prices are not available in the retrieved documents.",
       "citations": [],
       "cite_hit": true,
       "cite_all": true,
@@ -631,14 +635,14 @@
       "verification_errors": [],
       "latencies": {
         "rewrite_ms": 0.03,
-        "retrieve_ms": 20.37,
-        "generate_ms": 4890.3,
-        "verify_ms": 0.02,
-        "total_ms": 4911.09
+        "retrieve_ms": 190.56,
+        "generate_ms": 5657.08,
+        "verify_ms": 0.05,
+        "total_ms": 5848.47
       },
       "tokens": {
-        "input_tokens": 3288,
-        "output_tokens": 29
+        "input_tokens": 3411,
+        "output_tokens": 34
       }
     },
     {
@@ -654,7 +658,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "If the loan is closed prior to completing 24 months (such as in 18 months), the applicable foreclosure charge is 3% of the outstanding principal balance plus 18% GST.",
+      "answer": "The applicable foreclosure charge for closing a personal loan prior to completing 24 months (such as in 18 months) is 3% of the outstanding principal balance plus 18% GST.",
       "citations": [
         "sample_5_s6.2_policy_001(sample_5.pdf:s6.2:policy)",
         "sample_5_s21_table_001(sample_5.pdf:s21:table)",
@@ -675,14 +679,14 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 7.0,
-        "retrieve_ms": 22.02,
-        "generate_ms": 4557.45,
-        "verify_ms": 2.3,
-        "total_ms": 4589.17
+        "rewrite_ms": 3120.37,
+        "retrieve_ms": 173.82,
+        "generate_ms": 5784.64,
+        "verify_ms": 1.0,
+        "total_ms": 9083.9
       },
       "tokens": {
-        "input_tokens": 3410,
+        "input_tokens": 3533,
         "output_tokens": 109
       }
     },
@@ -719,14 +723,14 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.04,
-        "retrieve_ms": 21.9,
-        "generate_ms": 7250.22,
-        "verify_ms": 1.09,
-        "total_ms": 7273.66
+        "rewrite_ms": 0.02,
+        "retrieve_ms": 23.19,
+        "generate_ms": 3883.8,
+        "verify_ms": 0.3,
+        "total_ms": 3907.77
       },
       "tokens": {
-        "input_tokens": 2754,
+        "input_tokens": 2877,
         "output_tokens": 83
       }
     },
@@ -738,51 +742,45 @@
       "did_rewrite": false,
       "is_answerable": true,
       "expected_answer": "₹100 SIP; T+2 days liquidity for Large Cap Equity MF",
-      "status": "not_found",
+      "status": "answered",
       "expected_statuses": [
         "answered"
       ],
-      "status_ok": false,
-      "answer": "The language model is temporarily unavailable. Showing the most relevant retrieved passages below.",
+      "status_ok": true,
+      "answer": "The minimum Systematic Investment Plan (SIP) for equity schemes is as low as ₹100 per month. Redemption proceeds are credited directly to your FinBase Savings Account within T+1 to T+3 business days depending on the scheme category, and Large Cap Equity Mutual Funds have a Liquidity TAT of T + 2 Days.",
       "citations": [
         "sample_1_s4_policy_001(sample_1.pdf:s4:policy)",
-        "sample_2_s2_policy_001(sample_2.pdf:s2:policy)",
-        "sample_2_s3_policy_001(sample_2.pdf:s3:policy)"
+        "sample_1_s6_table_001(sample_1.pdf:s6:table)",
+        "sample_1_s23_faq_004(sample_1.pdf:s23:faq)"
       ],
-      "cite_hit": false,
-      "cite_all": false,
+      "cite_hit": true,
+      "cite_all": true,
       "ev_ok": false,
       "missing_evidence": [
         [
           "₹100 sip"
-        ],
-        [
-          "t + 2",
-          "t+2"
         ]
       ],
       "forbidden_hits": [],
       "malformed_ack": true,
-      "grounded": false,
+      "grounded": true,
       "correct": false,
-      "abstained": true,
-      "fallback_used": true,
+      "abstained": false,
+      "fallback_used": false,
       "gate_passed": true,
       "retrieval_relevance": 0.7076,
       "retries": 0,
-      "verification_errors": [
-        "Gemini call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
-      ],
+      "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.03,
-        "retrieve_ms": 43.06,
-        "generate_ms": 1541.74,
-        "verify_ms": 0.0,
-        "total_ms": 1585.24
+        "rewrite_ms": 0.02,
+        "retrieve_ms": 22.72,
+        "generate_ms": 5995.66,
+        "verify_ms": 0.79,
+        "total_ms": 6019.41
       },
       "tokens": {
-        "input_tokens": 0,
-        "output_tokens": 0
+        "input_tokens": 2989,
+        "output_tokens": 128
       }
     },
     {
@@ -798,7 +796,7 @@
         "answered"
       ],
       "status_ok": false,
-      "answer": "I am sorry, but the retrieved documents do not contain information regarding converting card swipes or purchases into monthly installment plans (EMIs) or any associated interest rates for such installment plans.",
+      "answer": "The retrieved documents do not contain information regarding splitting card swipes into monthly installments or installment conversion rates.",
       "citations": [],
       "cite_hit": false,
       "cite_all": false,
@@ -822,15 +820,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.2,
-        "retrieve_ms": 26.49,
-        "generate_ms": 4124.37,
-        "verify_ms": 0.03,
-        "total_ms": 4151.49
+        "rewrite_ms": 0.03,
+        "retrieve_ms": 27.86,
+        "generate_ms": 6715.73,
+        "verify_ms": 0.05,
+        "total_ms": 6743.98
       },
       "tokens": {
-        "input_tokens": 2659,
-        "output_tokens": 53
+        "input_tokens": 2782,
+        "output_tokens": 36
       }
     },
     {
@@ -846,7 +844,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "Yes, part-prepayment is permitted after completing a minimum of 6 consecutive monthly EMI cycles (such as 8 EMIs). You may part-prepay up to 25% of the current outstanding principal balance once per financial year without attracting any penalty or fee.",
+      "answer": "Yes, you can part-prepay up to 25% of the current outstanding principal balance once per financial year without attracting any penalty, provided you have completed a minimum of 6 consecutive monthly EMI cycles from the disbursal date (since you have completed 8 EMIs). If the part-prepayment exceeds 25% of the outstanding principal in a single financial year, an administrative charge of 1.0% + GST is levied on the amount exceeding the 25% threshold.",
       "citations": [
         "sample_5_s6.1_policy_001(sample_5.pdf:s6.1:policy)",
         "sample_5_s21_table_001(sample_5.pdf:s21:table)",
@@ -854,16 +852,12 @@
       ],
       "cite_hit": true,
       "cite_all": true,
-      "ev_ok": false,
-      "missing_evidence": [
-        [
-          "1.0% + gst"
-        ]
-      ],
+      "ev_ok": true,
+      "missing_evidence": [],
       "forbidden_hits": [],
       "malformed_ack": true,
       "grounded": true,
-      "correct": false,
+      "correct": true,
       "abstained": false,
       "fallback_used": false,
       "gate_passed": true,
@@ -871,15 +865,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.03,
-        "retrieve_ms": 25.53,
-        "generate_ms": 5096.0,
-        "verify_ms": 0.85,
-        "total_ms": 5122.71
+        "rewrite_ms": 0.05,
+        "retrieve_ms": 25.43,
+        "generate_ms": 5299.77,
+        "verify_ms": 0.89,
+        "total_ms": 5326.44
       },
       "tokens": {
-        "input_tokens": 2918,
-        "output_tokens": 134
+        "input_tokens": 3041,
+        "output_tokens": 161
       }
     },
     {
@@ -895,7 +889,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "If you are unsatisfied with Level 1 support, you can escalate your dispute to Level 2 (Grievance Officer) at grievance.loans@finbase.com with a resolution TAT of 5 working days. For unresolved disputes beyond 30 days, you can appeal directly to the RBI CMS portal (cms.rbi.org.in).",
+      "answer": "If you are unsatisfied with Level 1 support, you can escalate your loan issue to Level 2 (Grievance Officer) at grievance.loans@finbase.com with a resolution TAT of 5 working days. If disputes remain unresolved beyond 30 days, you can appeal directly to the RBI CMS portal (cms.rbi.org.in).",
       "citations": [
         "sample_5_s22_policy_001(sample_5.pdf:s22:policy)"
       ],
@@ -915,77 +909,65 @@
       "verification_errors": [],
       "latencies": {
         "rewrite_ms": 0.02,
-        "retrieve_ms": 25.9,
-        "generate_ms": 4880.7,
-        "verify_ms": 0.4,
-        "total_ms": 4907.29
+        "retrieve_ms": 22.29,
+        "generate_ms": 5175.17,
+        "verify_ms": 0.28,
+        "total_ms": 5198.03
       },
       "tokens": {
-        "input_tokens": 2735,
-        "output_tokens": 116
+        "input_tokens": 2858,
+        "output_tokens": 118
       }
     },
     {
       "id": "Q40",
       "type": "code_mixed",
       "question": "card gum ho gaya, turant block kaise karu aur helpline number kya hai?",
-      "rewritten_query": "how to block lost debit or credit card immediately and customer care helpline number",
+      "rewritten_query": "how to block lost debit or credit card immediately and helpline number",
       "did_rewrite": true,
       "is_answerable": true,
       "expected_answer": "App Security -> Freeze All Cards; helpline 1800-FIN-BASE (1800-346-2273)",
-      "status": "not_found",
+      "status": "answered",
       "expected_statuses": [
         "answered"
       ],
-      "status_ok": false,
-      "answer": "The language model is temporarily unavailable. Showing the most relevant retrieved passages below.",
+      "status_ok": true,
+      "answer": "You can instantly freeze your cards via the FinBase App by opening the app, going to Security, and toggling 'Freeze All Cards' to immediately disable POS, online, and ATM transactions. The 24/7 dedicated fraud helpline is toll-free at 1800-FIN-BASE (1800-346-2273) or you can email fraud-alert@finbase.com.",
       "citations": [
         "sample_6_s6_policy_001(sample_6.pdf:s6:policy)",
-        "sample_4_s1_policy_001(sample_4.pdf:s1:policy)",
-        "sample_2_s21_table_001(sample_2.pdf:s21:table)"
+        "sample_6_s23_faq_005(sample_6.pdf:s23:faq)"
       ],
       "cite_hit": true,
       "cite_all": true,
-      "ev_ok": false,
-      "missing_evidence": [
-        [
-          "freeze all cards",
-          "freeze"
-        ],
-        [
-          "1800-fin-base",
-          "1800-346-2273"
-        ]
-      ],
+      "ev_ok": true,
+      "missing_evidence": [],
       "forbidden_hits": [],
       "malformed_ack": true,
-      "grounded": false,
-      "correct": false,
-      "abstained": true,
-      "fallback_used": true,
+      "grounded": true,
+      "correct": true,
+      "abstained": false,
+      "fallback_used": false,
       "gate_passed": true,
-      "retrieval_relevance": 0.7343,
+      "retrieval_relevance": 0.7516,
       "retries": 0,
-      "verification_errors": [
-        "Gemini call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
-      ],
+      "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 9.84,
-        "retrieve_ms": 172.36,
-        "generate_ms": 3462.69,
-        "verify_ms": 0.0,
-        "total_ms": 3645.3
+        "rewrite_ms": 4404.4,
+        "retrieve_ms": 23.43,
+        "generate_ms": 3238.12,
+        "verify_ms": 0.69,
+        "total_ms": 7666.88
       },
       "tokens": {
-        "input_tokens": 209,
-        "output_tokens": 14
+        "input_tokens": 3466,
+        "output_tokens": 144
       }
     },
     {
       "id": "Q42",
       "type": "code_mixed",
       "question": "saving account band karna hai 2 mahine baad, koi charge lagta hai?",
-      "rewritten_query": "savings account closure charges after 2 months",
+      "rewritten_query": "closing savings account after 2 months charges and fees",
       "did_rewrite": true,
       "is_answerable": true,
       "expected_answer": "₹0 (Free) for account closure within 15 days to 12 months",
@@ -994,7 +976,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "FinBase does not levy any savings account closure fee at any time (including after 2 months). The account closure fee for 15 days to 12 months is ₹0 (Free) with zero closure charges.",
+      "answer": "No, FinBase does not levy any account closure fee at any time (including within 15 days to 12 months, which has zero closure charges).",
       "citations": [
         "sample_4_s21_table_001(sample_4.pdf:s21:table)",
         "sample_4_s23_faq_010(sample_4.pdf:s23:faq)"
@@ -1010,19 +992,19 @@
       "abstained": false,
       "fallback_used": false,
       "gate_passed": true,
-      "retrieval_relevance": 0.7218,
+      "retrieval_relevance": 0.742,
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 13.16,
-        "retrieve_ms": 241.54,
-        "generate_ms": 4547.08,
-        "verify_ms": 1.84,
-        "total_ms": 4809.96
+        "rewrite_ms": 4225.25,
+        "retrieve_ms": 23.77,
+        "generate_ms": 6566.74,
+        "verify_ms": 1.1,
+        "total_ms": 10817.16
       },
       "tokens": {
-        "input_tokens": 2968,
-        "output_tokens": 96
+        "input_tokens": 3490,
+        "output_tokens": 87
       }
     },
     {
@@ -1038,7 +1020,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "The minimum credit score requirement (TransUnion CIBIL or Experian) is not less than 720. For salaried applicants, the minimum net monthly in-hand salary is ₹25,000 credited directly via bank transfer.",
+      "answer": "The minimum bureau score (TransUnion CIBIL or Experian) required is not less than 720, and salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly via bank transfer.",
       "citations": [
         "sample_5_s2.3_policy_001(sample_5.pdf:s2.3:policy)",
         "sample_5_s2.2_policy_001(sample_5.pdf:s2.2:policy)",
@@ -1059,15 +1041,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.05,
-        "retrieve_ms": 298.68,
-        "generate_ms": 3809.59,
-        "verify_ms": 2.85,
-        "total_ms": 4115.36
+        "rewrite_ms": 0.03,
+        "retrieve_ms": 26.53,
+        "generate_ms": 7030.85,
+        "verify_ms": 0.91,
+        "total_ms": 7058.58
       },
       "tokens": {
-        "input_tokens": 3099,
-        "output_tokens": 129
+        "input_tokens": 3222,
+        "output_tokens": 111
       }
     },
     {
@@ -1083,11 +1065,10 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "The physical debit card issuance fee is ₹199 + GST. Replacing a lost FinBase Metal credit card costs ₹999 + GST (Metal card replacement).",
+      "answer": "The physical debit card issuance standard charge is ₹199 + GST. Replacing a lost FinBase Metal credit card costs ₹999 + GST.",
       "citations": [
         "sample_4_s21_table_001(sample_4.pdf:s21:table)",
-        "sample_3_s21_table_002(sample_3.pdf:s21:table)",
-        "sample_4_s23_faq_009(sample_4.pdf:s23:faq)"
+        "sample_3_s21_table_002(sample_3.pdf:s21:table)"
       ],
       "cite_hit": true,
       "cite_all": true,
@@ -1104,15 +1085,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.09,
-        "retrieve_ms": 315.25,
-        "generate_ms": 5350.92,
-        "verify_ms": 2.41,
-        "total_ms": 5669.37
+        "rewrite_ms": 0.1,
+        "retrieve_ms": 22.77,
+        "generate_ms": 4532.8,
+        "verify_ms": 1.2,
+        "total_ms": 4557.14
       },
       "tokens": {
-        "input_tokens": 3334,
-        "output_tokens": 112
+        "input_tokens": 3457,
+        "output_tokens": 74
       }
     },
     {
@@ -1128,7 +1109,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "Upon settlement of all principal, accrued interest, and foreclosure fees, an authenticated digital No-Objection Certificate (NOC) is generated within 3 business days. FinBase updates credit reporting bureaus (CIBIL, Experian, Equifax, CRIF High Mark) within 15 calendar days from the date of final loan closure. If you want a physical copy, the standard charge for a physical NOC issuance copy is ₹250 plus 18% GST (whereas the digital NOC is 100% free).",
+      "answer": "Upon settlement of all principal, accrued interest, and foreclosure fees, an authenticated digital No-Objection Certificate (NOC) is generated within 3 business days. FinBase updates credit reporting bureaus (CIBIL, Experian, Equifax, CRIF High Mark) within 15 calendar days from the date of final loan closure. If you want a physical NOC issuance copy, the standard charge is ₹250 plus 18% GST Extra (whereas the digital NOC is 100% free).",
       "citations": [
         "sample_5_s6.3_policy_001(sample_5.pdf:s6.3:policy)",
         "sample_5_s21_table_001(sample_5.pdf:s21:table)"
@@ -1148,15 +1129,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.07,
-        "retrieve_ms": 328.67,
-        "generate_ms": 4657.64,
-        "verify_ms": 1.73,
-        "total_ms": 4991.08
+        "rewrite_ms": 0.06,
+        "retrieve_ms": 25.35,
+        "generate_ms": 4757.6,
+        "verify_ms": 1.2,
+        "total_ms": 4784.53
       },
       "tokens": {
-        "input_tokens": 3028,
-        "output_tokens": 171
+        "input_tokens": 3151,
+        "output_tokens": 168
       }
     },
     {
@@ -1172,7 +1153,7 @@
         "not_found"
       ],
       "status_ok": true,
-      "answer": "FinBase does not offer car loans or two-wheeler loans in the retrieved documents.",
+      "answer": "FinBase does not have information regarding car loans or two-wheeler loans in its retrieved documents.",
       "citations": [],
       "cite_hit": true,
       "cite_all": true,
@@ -1190,14 +1171,14 @@
       "verification_errors": [],
       "latencies": {
         "rewrite_ms": 0.04,
-        "retrieve_ms": 252.71,
-        "generate_ms": 2950.08,
-        "verify_ms": 0.07,
-        "total_ms": 3203.75
+        "retrieve_ms": 24.04,
+        "generate_ms": 4453.04,
+        "verify_ms": 0.03,
+        "total_ms": 4477.46
       },
       "tokens": {
-        "input_tokens": 2532,
-        "output_tokens": 34
+        "input_tokens": 2655,
+        "output_tokens": 36
       }
     },
     {
@@ -1213,7 +1194,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "UPI transfers carry a daily cumulative limit of ₹1,00,000 with a maximum of 20 outbound transactions per rolling 24-hour window (or per calendar day across peer-to-peer transfers). ATM cash withdrawals from FinBase Partner ATMs have 5 free cash withdrawals per calendar month. Subsequent ATM cash withdrawals beyond the free allowance incur a fee of ₹21 + 18% GST per transaction.",
+      "answer": "The UPI daily cumulative limit is ₹1,00,000 with a maximum of 20 outbound transactions per rolling 24-hour window (or per calendar day across peer-to-peer transfers). ATM cash withdrawals from FinBase Partner ATMs have 5 free cash withdrawals per calendar month. For Non-Partner ATMs, there are 3 free withdrawals per month in metro cities and 5 in non-metro locations. Subsequent ATM cash withdrawals beyond the free allowance incur a fee of ₹21 + 18% GST (or ₹21 + GST) per transaction.",
       "citations": [
         "sample_4_s3_policy_001(sample_4.pdf:s3:policy)",
         "sample_4_s21_table_001(sample_4.pdf:s21:table)",
@@ -1234,15 +1215,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.08,
-        "retrieve_ms": 330.95,
-        "generate_ms": 4203.78,
-        "verify_ms": 2.62,
-        "total_ms": 4538.01
+        "rewrite_ms": 0.06,
+        "retrieve_ms": 31.4,
+        "generate_ms": 11205.89,
+        "verify_ms": 1.63,
+        "total_ms": 11239.39
       },
       "tokens": {
-        "input_tokens": 3380,
-        "output_tokens": 145
+        "input_tokens": 3503,
+        "output_tokens": 196
       }
     },
     {
@@ -1258,7 +1239,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "Deposits booked with FinBase RBI-scheduled partner banks are insured under the DICGC insurance scheme up to ₹5,00,000 per depositor.",
+      "answer": "Deposits booked with our RBI-scheduled partner banks are insured under the DICGC insurance scheme up to ₹5,00,000 per depositor.",
       "citations": [
         "sample_1_s23_faq_010(sample_1.pdf:s23:faq)"
       ],
@@ -1277,15 +1258,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.08,
-        "retrieve_ms": 338.02,
-        "generate_ms": 3746.61,
-        "verify_ms": 0.79,
-        "total_ms": 4086.2
+        "rewrite_ms": 0.03,
+        "retrieve_ms": 24.0,
+        "generate_ms": 6413.96,
+        "verify_ms": 0.33,
+        "total_ms": 6438.63
       },
       "tokens": {
-        "input_tokens": 2875,
-        "output_tokens": 77
+        "input_tokens": 2998,
+        "output_tokens": 66
       }
     },
     {
@@ -1301,7 +1282,7 @@
         "answered"
       ],
       "status_ok": true,
-      "answer": "No. UPI transactions are instant and irrevocable once completed. If sent to the wrong person, contact the recipient or file a wrong credit dispute.",
+      "answer": "No. UPI transactions are instant and irrevocable once completed. If sent to the wrong person, you should contact the recipient or file a wrong credit dispute.",
       "citations": [
         "sample_2_s23_faq_007(sample_2.pdf:s23:faq)"
       ],
@@ -1320,15 +1301,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.06,
-        "retrieve_ms": 266.17,
-        "generate_ms": 5099.37,
-        "verify_ms": 0.71,
-        "total_ms": 5370.71
+        "rewrite_ms": 0.02,
+        "retrieve_ms": 31.6,
+        "generate_ms": 4450.26,
+        "verify_ms": 0.53,
+        "total_ms": 4482.68
       },
       "tokens": {
-        "input_tokens": 2882,
-        "output_tokens": 56
+        "input_tokens": 3005,
+        "output_tokens": 58
       }
     },
     {
@@ -1344,7 +1325,7 @@
         "not_found"
       ],
       "status_ok": true,
-      "answer": "The retrieved documents do not contain information regarding interest rates for a joint NRI savings account.",
+      "answer": "The retrieved documents do not contain any information regarding joint NRI savings accounts or interest rates for NRI accounts.",
       "citations": [],
       "cite_hit": true,
       "cite_all": true,
@@ -1362,14 +1343,14 @@
       "verification_errors": [],
       "latencies": {
         "rewrite_ms": 0.03,
-        "retrieve_ms": 288.73,
-        "generate_ms": 3326.69,
-        "verify_ms": 0.07,
-        "total_ms": 3619.57
+        "retrieve_ms": 23.49,
+        "generate_ms": 4612.16,
+        "verify_ms": 0.02,
+        "total_ms": 4636.0
       },
       "tokens": {
-        "input_tokens": 2701,
-        "output_tokens": 42
+        "input_tokens": 2824,
+        "output_tokens": 37
       }
     },
     {
@@ -1385,7 +1366,7 @@
         "not_found"
       ],
       "status_ok": true,
-      "answer": "The retrieved documents do not contain information regarding a business current account or an overdraft limit.",
+      "answer": "I'm sorry, but information regarding a business current account or its overdraft limit is not present in the retrieved documents.",
       "citations": [],
       "cite_hit": true,
       "cite_all": true,
@@ -1402,15 +1383,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.06,
-        "retrieve_ms": 213.07,
-        "generate_ms": 6187.09,
+        "rewrite_ms": 0.03,
+        "retrieve_ms": 23.45,
+        "generate_ms": 5411.21,
         "verify_ms": 0.05,
-        "total_ms": 6403.27
+        "total_ms": 5435.02
       },
       "tokens": {
-        "input_tokens": 2647,
-        "output_tokens": 34
+        "input_tokens": 2770,
+        "output_tokens": 41
       }
     },
     {
@@ -1426,7 +1407,7 @@
         "not_found"
       ],
       "status_ok": true,
-      "answer": "The requested study abroad education loan is not present in the retrieved documents.",
+      "answer": "The retrieved documents do not contain information regarding a study abroad education loan with a moratorium.",
       "citations": [],
       "cite_hit": true,
       "cite_all": true,
@@ -1443,15 +1424,15 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.05,
-        "retrieve_ms": 225.87,
-        "generate_ms": 2580.81,
+        "rewrite_ms": 0.04,
+        "retrieve_ms": 24.85,
+        "generate_ms": 7604.49,
         "verify_ms": 0.06,
-        "total_ms": 2807.51
+        "total_ms": 7629.76
       },
       "tokens": {
-        "input_tokens": 2519,
-        "output_tokens": 31
+        "input_tokens": 2642,
+        "output_tokens": 34
       }
     },
     {
@@ -1484,11 +1465,11 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.18,
-        "retrieve_ms": 349.52,
+        "rewrite_ms": 0.06,
+        "retrieve_ms": 196.21,
         "generate_ms": 0.0,
         "verify_ms": 0.0,
-        "total_ms": 349.82
+        "total_ms": 196.41
       },
       "tokens": {
         "input_tokens": 0,
@@ -1525,11 +1506,11 @@
       "retries": 0,
       "verification_errors": [],
       "latencies": {
-        "rewrite_ms": 0.04,
-        "retrieve_ms": 278.01,
+        "rewrite_ms": 2.26,
+        "retrieve_ms": 245.28,
         "generate_ms": 0.0,
         "verify_ms": 0.0,
-        "total_ms": 278.16
+        "total_ms": 247.69
       },
       "tokens": {
         "input_tokens": 0,
@@ -1567,10 +1548,10 @@
       "verification_errors": [],
       "latencies": {
         "rewrite_ms": 0.04,
-        "retrieve_ms": 254.2,
+        "retrieve_ms": 242.72,
         "generate_ms": 0.0,
         "verify_ms": 0.0,
-        "total_ms": 254.35
+        "total_ms": 242.85
       },
       "tokens": {
         "input_tokens": 0,

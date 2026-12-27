@@ -267,3 +267,56 @@ def test_real_chunks_surface_all_known_conflicts_and_malformed_flags() -> None:
     s5_42 = by_id["sample_5_s4.2_policy_001"].text
     s5_21 = by_id["sample_5_s21_table_001"].text
     assert "₹150 to ₹400" in s5_42 and "₹150 - ₹350" in s5_21
+
+
+def test_prompts_enforce_product_and_table_row_isolation() -> None:
+    from app.generation.prompts import SYSTEM_PROMPT
+
+    assert "PRODUCT & ROW ISOLATION" in SYSTEM_PROMPT
+    assert "DIFFERENT product, card tier, account type, or loan slab" in SYSTEM_PROMPT
+    assert "ONLY the exact row matching the transaction type" in SYSTEM_PROMPT
+
+
+def test_gemini_client_retries_503_and_429_with_backoff() -> None:
+    from types import SimpleNamespace
+
+    from app.generation.llm_client import GeminiClient
+
+    client = GeminiClient.__new__(GeminiClient)
+    client.model_name = "gemini-3.5-flash-lite"
+    client._cache_dir = None
+    client._min_interval_s = 0.0
+    client._thinking_budget = 0
+    client._max_transient_retries = 2
+    client._backoff_base_s = 0.0
+    import threading
+
+    client._lock = threading.Lock()
+    client._last_call_ts = 0.0
+
+    attempts = {"n": 0}
+
+    class FakeModels:
+        def generate_content(self, **kwargs):
+            attempts["n"] += 1
+            if attempts["n"] == 1:
+                raise RuntimeError("503 UNAVAILABLE: high demand")
+            return SimpleNamespace(
+                text='{"status":"answered","answer":"ok","citations":[]}',
+                usage_metadata=SimpleNamespace(prompt_token_count=10, candidates_token_count=5),
+            )
+
+    client._client = SimpleNamespace(models=FakeModels())
+    resp = client.generate("hello")
+    assert attempts["n"] == 2
+    assert resp.text.startswith('{"status":"answered"')
+
+    class Always429Models:
+        def generate_content(self, **kwargs):
+            raise RuntimeError("429 RESOURCE_EXHAUSTED")
+
+    client._client = SimpleNamespace(models=Always429Models())
+    import pytest
+
+    with pytest.raises(RateLimitError):
+        client.generate("hello")
