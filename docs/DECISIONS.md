@@ -48,3 +48,23 @@ Each entry records what was chosen, alternatives considered, why, and the measur
 ### 6. Nuance rules captured for Phase 2–3
 - `sample_4.pdf` `"₹21 + 18% GST"` (Sec 3) vs `"₹21 + GST"` (Sec 21) are treated as consistent, not conflicting.
 - UPI daily limits keep both wordings with separate citations: `"per calendar day"` for the amount (`sample_2` Sec 1) and `"rolling 24-hour"` for the 20-transaction count (`sample_4` Sec 3).
+
+### Phase 1 Fixes (before Phase 2)
+- Replaced broad regex code detection with an explicit list of FinBase generated code patterns (`REAL_CODE_RE`), excluding real product/security standards (`AES-256`, `SHA-256`, `PCI-DSS`, `MMTC-PAMP`, `PL-MICRO`, `PL-CORE`, `PL-PRIME`, `PL-EXECUTIVE`). Added `test_dedup_preserves_all_distinct_fact_values_per_document`: **0 fact values lost** across all 6 PDFs.
+- Merged true mid-table page splits into one logical table block keeping `page_start`–`page_end` (e.g., `sample_4` Sec 21 now 1 chunk spanning pp. 8–9). Total chunks: `842` pre-dedup → **`125` post-dedup** (`717` removed, `85.2%` reduction).
+- Added session-scoped `conftest.py` fixtures (pytest dropped `357s` → `102.75s`, 19/19 passed), verified token lengths against the real **`BAAI/bge-small-en-v1.5`** tokenizer (`min=38, p50=162, max=458, >512=0`), and passed `ruff check`.
+
+---
+
+## Phase 2 — Retrieval & Evaluation
+
+- **Decision:** Use **Config D (`dedup_no_faq`, `BAAI/bge-small-en-v1.5` dense + `BM25Okapi` via `RRF k=60`, `k=8`, `RERANK_ENABLED=false`)** as the primary retriever, with ChromaDB `anonymized_telemetry=False`.
+- **Alternatives:** Baseline 700/100 dense (`A`), no-dedup structured (`B`), dedup with FAQ (`C`/`D` with FAQ), diversity filter (`D+div`), ONNX cross-encoder reranker (`E`: `Xenova/ms-marco-MiniLM-L-6-v2`).
+- **Why:**
+  - **Dedup (`B → C`):** Without dedup, `hit@5` collapsed to `0.280` (dev) / `0.292` (test) because repeated FAQ and `Standards N` copies filled top-5. Dedup raised `hit@5` to `0.840` / `0.875`.
+  - **Excluding FAQ from primary index:** Removing FAQs jumped `MRR` from `0.561 → 0.850` (dev) and `0.616 → 0.896` (test) and doubled test multi-chunk `all@5` (`0.375 → 0.750`), because FAQs echoed conversational wording (and some cited wrong sections like `4.1`/`4.2`!). *Trade-off:* two FAQ-only conflict statements (`Luxe calendar year`, `loan tenure omitting 18`) require noting or secondary FAQ lookup in Phase 3.
+  - **Disabling reranker (`E`):** Added **`+96.3 MB` RSS** (`458.0 → 554.3 MB` total alongside 5 indices) and **`64×` slower p50 latency** (`12.6 → 807.9 ms` test) for **`+0.000` MRR** on test (`+1` multi-chunk hit). Too expensive for Render's 512 MB free tier.
+  - **Diversity filter (`D+div`):** `0.000` metric delta post-dedup; redundant once dedup collapses copies.
+  - **Relevance gate:** A pure top-1 dense cosine gate peaked at `0.71` on dev, wrongly blocking **44–46%** of answerable queries (especially Hinglish/Marathi/typos, `sim=0.485–0.605`) while still letting in-domain unanswerable `Q26` (`"30-year home loan"`, `sim=0.7165`) pass. In Phase 3, keep the gate conservative and rely on the grounded LLM's `not_found` classification.
+- **Measured effect:** See full tables and question-by-question failure log in [EVALUATION.md](file:///C:/Users/Rushi/.gemini/antigravity/scratch/finbase-rag/docs/EVALUATION.md).
+

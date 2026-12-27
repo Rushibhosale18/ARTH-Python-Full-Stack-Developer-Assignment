@@ -22,6 +22,14 @@ class Settings:
     dedup_enabled: bool = os.getenv("DEDUP_ENABLED", "true").lower() == "true"
     baseline_chunk_chars: int = int(os.getenv("BASELINE_CHUNK_CHARS", "700"))
     baseline_chunk_overlap: int = int(os.getenv("BASELINE_CHUNK_OVERLAP", "100"))
+    vector_store_dir: Path = REPO_ROOT / "backend" / "vector_store"
+    bge_query_prefix: str = "Represent this sentence for searching relevant passages: "
+    rrf_k: int = int(os.getenv("RRF_K", "60"))
+    top_k: int = int(os.getenv("TOP_K", "5"))
+    rerank_enabled: bool = os.getenv("RERANK_ENABLED", "false").lower() == "true"
+    rerank_model: str = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
+    rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "15"))
+    relevance_threshold: float = float(os.getenv("RELEVANCE_THRESHOLD", "0.55"))
     llm_model: str = os.getenv("LLM_MODEL", "gemini-2.5-flash")
 
 
